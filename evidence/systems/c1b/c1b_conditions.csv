@@ -1,0 +1,2 @@
+device,torch,before_time,before_loadavg1,before_uuid,before_other_pids,after_time,after_loadavg1,after_uuid,after_other_pids,own_paused_all_stopped,clean,cpu_contended,second_card_job_present,monitor_foreign_pids
+NVIDIA RTX 6000 Ada Generation,2.6.0+cu124,2026-11-30T17:25:05Z,6.06348,[gpu-uuid-redacted-card0],[],2026-11-30T17:25:48Z,3.91602,[gpu-uuid-redacted-card0],[],True,True,True,True,[]

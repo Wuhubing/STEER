@@ -1,0 +1,10 @@
+config,runs,policies,ranks_equal,ranks_unequal,ranks_unchecked,tokens_equal,tokens_unequal,tokens_unchecked,bound_runs_excluded,lru_misses_equal_simulator
+batch_06b,125,alloc_ema belady ema lru score,125,0,0,125,0,0,50,True
+batch_8b,100,alloc_ema belady ema lru score,100,0,0,100,0,0,40,True
+batch_8b_12k,25,alloc_ema belady ema lru score,25,0,0,25,0,0,10,True
+batch_8b_rerun,50,alloc_ema belady ema lru score,50,0,0,50,0,0,20,True
+k128_06b,45,belady ema lru,45,0,0,45,0,0,30,True
+ps32_06b,45,belady ema lru,45,0,0,45,0,0,30,True
+ps64_06b,45,belady ema lru,45,0,0,45,0,0,30,True
+slow_06b,160,alloc_ema belady ema lru,160,0,0,160,0,0,80,True
+timing_06b,12,belady ema lru,12,0,0,12,0,0,0,True

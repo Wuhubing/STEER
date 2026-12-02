@@ -1,0 +1,9 @@
+kind,config,R,runs,discarded,missing,load_min,load_max,top_other_users,cpu_contended_runs,own_pause_true,own_pause_false,own_pause_no_processes,monitor_foreign_seen,lru_tps_cv_v1,lru_tps_cv_v2,checks_failed,second_card_job_runs,first_run,last_run
+timing,Qwen3-0.6B 16K,16,55,0,0,35.3994,42.1035,[other-user-1]:1958% root:6%,55,55,0,0,0,0.232866,0.223697,0,not recorded,2026-11-30T04:41:30Z,2026-11-30T05:23:53Z
+timing,Qwen3-0.6B 16K,32,55,3,0,34.2568,43.0054,[other-user-1]:1980% root:6% messagebus:1%,55,55,0,0,0,0.0947285,0.282824,0,not recorded,2026-11-30T05:30:15Z,2026-11-30T06:58:46Z
+tput,Qwen3-0.6B 16K,16,55,0,0,9.63916,37.8086,[other-user-1]:2016% root:6%,55,55,0,0,0,0.0786753,0.0129938,0,not recorded,2026-11-30T10:47:42Z,2026-11-30T11:32:02Z
+tput,Qwen3-0.6B 16K,32,55,5,0,2.93848,12.5449,[other-user-1]:1994% root:6% messagebus:1%,48,55,0,0,0,0.0478189,0.0188106,0,not recorded,2026-11-30T11:37:28Z,2026-11-30T13:12:43Z
+timing,Qwen3-8B 16K,16,55,1,0,34.0234,44.8057,[other-user-1]:2002% root:51% [other-user-2]:22%,55,55,0,0,0,0.11989,0.0949317,0,not recorded,2026-11-30T07:07:56Z,2026-11-30T08:51:00Z
+tput,Qwen3-8B 16K,16,55,2,0,2.96631,5.90381,[other-user-1]:100% root:6% messagebus:1%,42,55,0,0,0,0.00829501,0.0473714,0,not recorded,2026-11-30T13:18:39Z,2026-11-30T15:05:40Z
+timing,Qwen3-8B 12K,32,55,0,0,36.9019,47.6948,[other-user-1]:2015%,55,55,0,0,0,0.00626737,0.0115559,0,not recorded,2026-11-30T08:57:13Z,2026-11-30T10:43:09Z
+tput,Qwen3-8B 12K,32,55,2,0,2.15625,4.49365,root:6% messagebus:1%,9,55,0,0,0,0.00149614,0.00221223,0,55,2026-11-30T15:12:08Z,2026-11-30T17:24:42Z

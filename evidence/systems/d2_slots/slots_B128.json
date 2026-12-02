@@ -1,0 +1,67 @@
+{
+ "target_lru_B": 128,
+ "lru_misses": 862612,
+ "accesses": 32997888,
+ "layers": 36,
+ "alpha": 0.7,
+ "recomputed_alloc_96_equals_frozen": true,
+ "B_pi": {
+  "ema": {
+   "nominal_B": 121,
+   "slots_per_seq": 4356,
+   "misses": 861097,
+   "alloc": null
+  },
+  "alloc+ema": {
+   "nominal_B": 113,
+   "slots_per_seq": 4064,
+   "misses": 847567,
+   "alloc": [
+    88,
+    88,
+    88,
+    88,
+    80,
+    80,
+    88,
+    112,
+    112,
+    160,
+    88,
+    96,
+    112,
+    160,
+    112,
+    160,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    104,
+    112,
+    128,
+    96,
+    128,
+    104,
+    104,
+    128,
+    96,
+    128,
+    104,
+    160,
+    96,
+    96
+   ]
+  },
+  "pool": {
+   "nominal_B": 116,
+   "slots_per_seq": 4176,
+   "misses": 829751,
+   "alloc": null,
+   "source": "results_v4/g1_cross_request_pool/8b/precompute.pkl (single-request pool, frozen P4 rule for B=128: allrank, alpha 0.5, beta 2.0; 14 dev documents, full length; grid step 4)"
+  }
+ },
+ "lru_slots_per_seq": 4608
+}

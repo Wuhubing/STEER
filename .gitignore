@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.DS_Store
+# full dev traces are release assets, not tracked
+release/
+*_full_compact.npz
+# literal values for evidence redaction (local only)
+tools/redactions.local.json

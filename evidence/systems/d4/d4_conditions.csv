@@ -1,0 +1,2 @@
+group,runs,discarded,missing,load_min,load_max,top_other_users,cpu_contended_runs,own_pause_true,own_pause_false,own_pause_no_processes,monitor_foreign_seen,second_card_job_runs,first_run,last_run
+d4,80,5,0,1.70508,5.83643,root:6% messagebus:1%,25,80,0,0,0,36,2026-11-30T17:29:39Z,2026-11-30T19:34:28Z

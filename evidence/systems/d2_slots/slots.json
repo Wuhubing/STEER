@@ -1,0 +1,60 @@
+{
+ "target_lru_B": 96,
+ "lru_misses": 1511135,
+ "accesses": 32997888,
+ "layers": 36,
+ "alpha": 0.6,
+ "recomputed_alloc_96_equals_frozen": true,
+ "B_pi": {
+  "ema": {
+   "nominal_B": 92,
+   "slots_per_seq": 3312,
+   "misses": 1503269,
+   "alloc": null
+  },
+  "alloc+ema": {
+   "nominal_B": 90,
+   "slots_per_seq": 3240,
+   "misses": 1464854,
+   "alloc": [
+    80,
+    80,
+    80,
+    80,
+    72,
+    72,
+    80,
+    96,
+    88,
+    104,
+    80,
+    88,
+    88,
+    112,
+    88,
+    112,
+    96,
+    104,
+    104,
+    96,
+    96,
+    96,
+    88,
+    88,
+    96,
+    80,
+    96,
+    88,
+    88,
+    96,
+    80,
+    96,
+    88,
+    104,
+    80,
+    80
+   ]
+  }
+ },
+ "lru_slots_per_seq": 3456
+}

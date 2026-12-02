@@ -1,0 +1,141 @@
+model,B,method,doc,chosen
+Qwen3-0.6B,128,InfLLM (paper Eq. 1),gov_report/0708332f2b27ef8843c261a207213212e80322ad79286259,infllm_eq1:0.5
+Qwen3-0.6B,128,InfLLM (paper Eq. 1),gov_report/217e94f10e4c8ed084bf7e22681c4bbd75d5aa35d3480edd,infllm_eq1:0.5
+Qwen3-0.6B,128,InfLLM (paper Eq. 1),gov_report/2ffa8e41905ff69637e32b478476fd68758395f1ac7d3dcd,infllm_eq1:0.5
+Qwen3-0.6B,128,InfLLM (paper Eq. 1),gov_report/37467ea4bcf78ffd3bd34e630bc61477f73142fa0dce8cd5,infllm_eq1:0.5
+Qwen3-0.6B,128,InfLLM (paper Eq. 1),gov_report/41203c9bcb9e82d6bfa289c0641ca1ef08073d52ceeec7f5,infllm_eq1:0.5
+Qwen3-0.6B,128,InfLLM (paper Eq. 1),gov_report/5ff322b828f3adf54570798244cb178e360f53f0d6bbaf80,infllm_eq1:0.5
+Qwen3-0.6B,128,InfLLM (paper Eq. 1),gov_report/6d5ca6fc8b8c5d3fedeec78b574fa9f418e57fec837cff3a,infllm_eq1:0.5
+Qwen3-0.6B,128,InfLLM (paper Eq. 1),gov_report/8ea6dbec3f301d7d0fc538441e0a776832f777a928c44666,infllm_eq1:0.5
+Qwen3-0.6B,128,InfLLM (paper Eq. 1),gov_report/cbdd4b937972c65f6d9de2ef403bbacbc169a5155ecef22a,infllm_eq1:0.5
+Qwen3-0.6B,128,InfLLM (paper Eq. 1),gov_report/f205ea85a60f0353bd98268ae9f5f6ae702788629c9061be,infllm_eq1:0.5
+Qwen3-0.6B,128,InfLLM (paper Eq. 1),qmsum/4629a555e4748fcf19fce224d09b3c75040d4c1fa89c0bfb,infllm_eq1:0.5
+Qwen3-0.6B,128,InfLLM (paper Eq. 1),qmsum/975d4e997974135de214468ed968e79573563f68e352716a,infllm_eq1:0.5
+Qwen3-0.6B,128,InfLLM (paper Eq. 1),qmsum/cb5b1672ca426597251b6def8cbab8ec5249c9662a0c9888,infllm_eq1:0.5
+Qwen3-0.6B,128,InfLLM (paper Eq. 1),qmsum/fb7891826fb3f47e3750d45365e8c0c97e23613752335cc0,infllm_eq1:0.5
+Qwen3-0.6B,128,Score EMA (ours),gov_report/0708332f2b27ef8843c261a207213212e80322ad79286259,ema_z:0.7
+Qwen3-0.6B,128,Score EMA (ours),gov_report/217e94f10e4c8ed084bf7e22681c4bbd75d5aa35d3480edd,ema_z:0.7
+Qwen3-0.6B,128,Score EMA (ours),gov_report/2ffa8e41905ff69637e32b478476fd68758395f1ac7d3dcd,ema_z:0.7
+Qwen3-0.6B,128,Score EMA (ours),gov_report/37467ea4bcf78ffd3bd34e630bc61477f73142fa0dce8cd5,ema_z:0.7
+Qwen3-0.6B,128,Score EMA (ours),gov_report/41203c9bcb9e82d6bfa289c0641ca1ef08073d52ceeec7f5,ema_z:0.7
+Qwen3-0.6B,128,Score EMA (ours),gov_report/5ff322b828f3adf54570798244cb178e360f53f0d6bbaf80,ema_z:0.7
+Qwen3-0.6B,128,Score EMA (ours),gov_report/6d5ca6fc8b8c5d3fedeec78b574fa9f418e57fec837cff3a,ema_z:0.7
+Qwen3-0.6B,128,Score EMA (ours),gov_report/8ea6dbec3f301d7d0fc538441e0a776832f777a928c44666,ema_z:0.7
+Qwen3-0.6B,128,Score EMA (ours),gov_report/cbdd4b937972c65f6d9de2ef403bbacbc169a5155ecef22a,ema_z:0.7
+Qwen3-0.6B,128,Score EMA (ours),gov_report/f205ea85a60f0353bd98268ae9f5f6ae702788629c9061be,ema_z:0.7
+Qwen3-0.6B,128,Score EMA (ours),qmsum/4629a555e4748fcf19fce224d09b3c75040d4c1fa89c0bfb,ema_z:0.7
+Qwen3-0.6B,128,Score EMA (ours),qmsum/975d4e997974135de214468ed968e79573563f68e352716a,ema_z:0.7
+Qwen3-0.6B,128,Score EMA (ours),qmsum/cb5b1672ca426597251b6def8cbab8ec5249c9662a0c9888,ema_z:0.7
+Qwen3-0.6B,128,Score EMA (ours),qmsum/fb7891826fb3f47e3750d45365e8c0c97e23613752335cc0,ema_z:0.6
+Qwen3-0.6B,128,Normalised power-law kernel (ours),gov_report/0708332f2b27ef8843c261a207213212e80322ad79286259,pow_norm_kth:1.0
+Qwen3-0.6B,128,Normalised power-law kernel (ours),gov_report/217e94f10e4c8ed084bf7e22681c4bbd75d5aa35d3480edd,pow_norm_kth:1.0
+Qwen3-0.6B,128,Normalised power-law kernel (ours),gov_report/2ffa8e41905ff69637e32b478476fd68758395f1ac7d3dcd,pow_norm_kth:1.0
+Qwen3-0.6B,128,Normalised power-law kernel (ours),gov_report/37467ea4bcf78ffd3bd34e630bc61477f73142fa0dce8cd5,pow_norm_kth:1.0
+Qwen3-0.6B,128,Normalised power-law kernel (ours),gov_report/41203c9bcb9e82d6bfa289c0641ca1ef08073d52ceeec7f5,pow_norm_kth:1.0
+Qwen3-0.6B,128,Normalised power-law kernel (ours),gov_report/5ff322b828f3adf54570798244cb178e360f53f0d6bbaf80,pow_norm_kth:1.0
+Qwen3-0.6B,128,Normalised power-law kernel (ours),gov_report/6d5ca6fc8b8c5d3fedeec78b574fa9f418e57fec837cff3a,pow_norm_kth:1.0
+Qwen3-0.6B,128,Normalised power-law kernel (ours),gov_report/8ea6dbec3f301d7d0fc538441e0a776832f777a928c44666,pow_norm_kth:1.0
+Qwen3-0.6B,128,Normalised power-law kernel (ours),gov_report/cbdd4b937972c65f6d9de2ef403bbacbc169a5155ecef22a,pow_norm_kth:1.0
+Qwen3-0.6B,128,Normalised power-law kernel (ours),gov_report/f205ea85a60f0353bd98268ae9f5f6ae702788629c9061be,pow_norm_kth:1.0
+Qwen3-0.6B,128,Normalised power-law kernel (ours),qmsum/4629a555e4748fcf19fce224d09b3c75040d4c1fa89c0bfb,pow_norm_kth:1.0
+Qwen3-0.6B,128,Normalised power-law kernel (ours),qmsum/975d4e997974135de214468ed968e79573563f68e352716a,pow_norm_kth:1.0
+Qwen3-0.6B,128,Normalised power-law kernel (ours),qmsum/cb5b1672ca426597251b6def8cbab8ec5249c9662a0c9888,pow_norm_kth:1.0
+Qwen3-0.6B,128,Normalised power-law kernel (ours),qmsum/fb7891826fb3f47e3750d45365e8c0c97e23613752335cc0,pow_norm_kth:1.0
+Qwen3-0.6B,128,Rank policy (appendix only),gov_report/0708332f2b27ef8843c261a207213212e80322ad79286259,rank:4:2
+Qwen3-0.6B,128,Rank policy (appendix only),gov_report/217e94f10e4c8ed084bf7e22681c4bbd75d5aa35d3480edd,rank:4:2
+Qwen3-0.6B,128,Rank policy (appendix only),gov_report/2ffa8e41905ff69637e32b478476fd68758395f1ac7d3dcd,rank:4:2
+Qwen3-0.6B,128,Rank policy (appendix only),gov_report/37467ea4bcf78ffd3bd34e630bc61477f73142fa0dce8cd5,rank:4:2
+Qwen3-0.6B,128,Rank policy (appendix only),gov_report/41203c9bcb9e82d6bfa289c0641ca1ef08073d52ceeec7f5,rank:4:2
+Qwen3-0.6B,128,Rank policy (appendix only),gov_report/5ff322b828f3adf54570798244cb178e360f53f0d6bbaf80,rank:4:2
+Qwen3-0.6B,128,Rank policy (appendix only),gov_report/6d5ca6fc8b8c5d3fedeec78b574fa9f418e57fec837cff3a,rank:4:2
+Qwen3-0.6B,128,Rank policy (appendix only),gov_report/8ea6dbec3f301d7d0fc538441e0a776832f777a928c44666,rank:4:2
+Qwen3-0.6B,128,Rank policy (appendix only),gov_report/cbdd4b937972c65f6d9de2ef403bbacbc169a5155ecef22a,rank:4:2
+Qwen3-0.6B,128,Rank policy (appendix only),gov_report/f205ea85a60f0353bd98268ae9f5f6ae702788629c9061be,rank:4:2
+Qwen3-0.6B,128,Rank policy (appendix only),qmsum/4629a555e4748fcf19fce224d09b3c75040d4c1fa89c0bfb,rank:4:2
+Qwen3-0.6B,128,Rank policy (appendix only),qmsum/975d4e997974135de214468ed968e79573563f68e352716a,rank:4:2
+Qwen3-0.6B,128,Rank policy (appendix only),qmsum/cb5b1672ca426597251b6def8cbab8ec5249c9662a0c9888,rank:4:2
+Qwen3-0.6B,128,Rank policy (appendix only),qmsum/fb7891826fb3f47e3750d45365e8c0c97e23613752335cc0,rank:4:2
+Qwen3-0.6B,128,"InfLLM (code, lru-s)",gov_report/0708332f2b27ef8843c261a207213212e80322ad79286259,infllm_lrus:0.1
+Qwen3-0.6B,128,"InfLLM (code, lru-s)",gov_report/217e94f10e4c8ed084bf7e22681c4bbd75d5aa35d3480edd,infllm_lrus:0.1
+Qwen3-0.6B,128,"InfLLM (code, lru-s)",gov_report/2ffa8e41905ff69637e32b478476fd68758395f1ac7d3dcd,infllm_lrus:0.1
+Qwen3-0.6B,128,"InfLLM (code, lru-s)",gov_report/37467ea4bcf78ffd3bd34e630bc61477f73142fa0dce8cd5,infllm_lrus:0.1
+Qwen3-0.6B,128,"InfLLM (code, lru-s)",gov_report/41203c9bcb9e82d6bfa289c0641ca1ef08073d52ceeec7f5,infllm_lrus:0.1
+Qwen3-0.6B,128,"InfLLM (code, lru-s)",gov_report/5ff322b828f3adf54570798244cb178e360f53f0d6bbaf80,infllm_lrus:0.1
+Qwen3-0.6B,128,"InfLLM (code, lru-s)",gov_report/6d5ca6fc8b8c5d3fedeec78b574fa9f418e57fec837cff3a,infllm_lrus:0.1
+Qwen3-0.6B,128,"InfLLM (code, lru-s)",gov_report/8ea6dbec3f301d7d0fc538441e0a776832f777a928c44666,infllm_lrus:0.1
+Qwen3-0.6B,128,"InfLLM (code, lru-s)",gov_report/cbdd4b937972c65f6d9de2ef403bbacbc169a5155ecef22a,infllm_lrus:0.1
+Qwen3-0.6B,128,"InfLLM (code, lru-s)",gov_report/f205ea85a60f0353bd98268ae9f5f6ae702788629c9061be,infllm_lrus:0.1
+Qwen3-0.6B,128,"InfLLM (code, lru-s)",qmsum/4629a555e4748fcf19fce224d09b3c75040d4c1fa89c0bfb,infllm_lrus:0.1
+Qwen3-0.6B,128,"InfLLM (code, lru-s)",qmsum/975d4e997974135de214468ed968e79573563f68e352716a,infllm_lrus:0.1
+Qwen3-0.6B,128,"InfLLM (code, lru-s)",qmsum/cb5b1672ca426597251b6def8cbab8ec5249c9662a0c9888,infllm_lrus:0.1
+Qwen3-0.6B,128,"InfLLM (code, lru-s)",qmsum/fb7891826fb3f47e3750d45365e8c0c97e23613752335cc0,infllm_lrus:0.1
+Qwen3-8B,128,InfLLM (paper Eq. 1),gov_report/12ad5b0b70969611c55885d07240169385511b1e2668e3f0,infllm_eq1:0.8
+Qwen3-8B,128,InfLLM (paper Eq. 1),gov_report_e/1902e6908e7d9b96cfabbfd9fd507bb3b8fbcd0e310527f3,infllm_eq1:0.8
+Qwen3-8B,128,InfLLM (paper Eq. 1),gov_report_e/2dcbd9bb3ba23090597032398d14e82e0935c9105220f5f1,infllm_eq1:0.8
+Qwen3-8B,128,InfLLM (paper Eq. 1),gov_report_e/41c40bc8b19ff6458959bedb0b2bfd542c760ff4c09345a4,infllm_eq1:0.8
+Qwen3-8B,128,InfLLM (paper Eq. 1),gov_report_e/510f3bff47e64fd8de03466deb03947f1ed6ee87685fe3fb,infllm_eq1:0.8
+Qwen3-8B,128,InfLLM (paper Eq. 1),gov_report_e/6ef79996c146c061588377d597d61805a4b88e0dab0851c5,infllm_eq1:0.8
+Qwen3-8B,128,InfLLM (paper Eq. 1),gov_report_e/778aa903897024d2ad3ec44debf0c00f572f4bb446b13786,infllm_eq1:0.8
+Qwen3-8B,128,InfLLM (paper Eq. 1),gov_report_e/9390bf94b7a10035b814b9c7b3e1eb79c9f1415ace35b44a,infllm_eq1:0.8
+Qwen3-8B,128,InfLLM (paper Eq. 1),gov_report_e/966e3aa974ecc6c406ac789a802b6c290145282552ad4ab2,infllm_eq1:0.8
+Qwen3-8B,128,InfLLM (paper Eq. 1),gov_report_e/9e2f00f9d4e9260a36fd263ddfabad32e5b52bac4e3e4166,infllm_eq1:0.8
+Qwen3-8B,128,InfLLM (paper Eq. 1),gov_report_e/c5e2c9e4fb59bf37eeafcab5cc9dc3d18327eab8d5719587,infllm_eq1:0.8
+Qwen3-8B,128,InfLLM (paper Eq. 1),gov_report_e/d58fb219c1ed63c879b350f4b624008a423422dd2206869c,infllm_eq1:0.8
+Qwen3-8B,128,InfLLM (paper Eq. 1),gov_report_e/e19cfadbbc6c94cd84bacd6bd5bb0fef3158224e97965f8f,infllm_eq1:0.8
+Qwen3-8B,128,InfLLM (paper Eq. 1),qmsum/30051e7f58ab4869cb0d06c302b96d628ef87eec2d64fa4a,infllm_eq1:0.8
+Qwen3-8B,128,Score EMA (ours),gov_report/12ad5b0b70969611c55885d07240169385511b1e2668e3f0,ema_z:0.7
+Qwen3-8B,128,Score EMA (ours),gov_report_e/1902e6908e7d9b96cfabbfd9fd507bb3b8fbcd0e310527f3,ema_z:0.7
+Qwen3-8B,128,Score EMA (ours),gov_report_e/2dcbd9bb3ba23090597032398d14e82e0935c9105220f5f1,ema_z:0.7
+Qwen3-8B,128,Score EMA (ours),gov_report_e/41c40bc8b19ff6458959bedb0b2bfd542c760ff4c09345a4,ema_z:0.7
+Qwen3-8B,128,Score EMA (ours),gov_report_e/510f3bff47e64fd8de03466deb03947f1ed6ee87685fe3fb,ema_z:0.7
+Qwen3-8B,128,Score EMA (ours),gov_report_e/6ef79996c146c061588377d597d61805a4b88e0dab0851c5,ema_z:0.7
+Qwen3-8B,128,Score EMA (ours),gov_report_e/778aa903897024d2ad3ec44debf0c00f572f4bb446b13786,ema_z:0.7
+Qwen3-8B,128,Score EMA (ours),gov_report_e/9390bf94b7a10035b814b9c7b3e1eb79c9f1415ace35b44a,ema_z:0.7
+Qwen3-8B,128,Score EMA (ours),gov_report_e/966e3aa974ecc6c406ac789a802b6c290145282552ad4ab2,ema_z:0.7
+Qwen3-8B,128,Score EMA (ours),gov_report_e/9e2f00f9d4e9260a36fd263ddfabad32e5b52bac4e3e4166,ema_z:0.7
+Qwen3-8B,128,Score EMA (ours),gov_report_e/c5e2c9e4fb59bf37eeafcab5cc9dc3d18327eab8d5719587,ema_z:0.7
+Qwen3-8B,128,Score EMA (ours),gov_report_e/d58fb219c1ed63c879b350f4b624008a423422dd2206869c,ema_z:0.7
+Qwen3-8B,128,Score EMA (ours),gov_report_e/e19cfadbbc6c94cd84bacd6bd5bb0fef3158224e97965f8f,ema_z:0.7
+Qwen3-8B,128,Score EMA (ours),qmsum/30051e7f58ab4869cb0d06c302b96d628ef87eec2d64fa4a,ema_z:0.7
+Qwen3-8B,128,Normalised power-law kernel (ours),gov_report/12ad5b0b70969611c55885d07240169385511b1e2668e3f0,pow_norm_kth:1.0
+Qwen3-8B,128,Normalised power-law kernel (ours),gov_report_e/1902e6908e7d9b96cfabbfd9fd507bb3b8fbcd0e310527f3,pow_norm_kth:1.0
+Qwen3-8B,128,Normalised power-law kernel (ours),gov_report_e/2dcbd9bb3ba23090597032398d14e82e0935c9105220f5f1,pow_norm_kth:1.0
+Qwen3-8B,128,Normalised power-law kernel (ours),gov_report_e/41c40bc8b19ff6458959bedb0b2bfd542c760ff4c09345a4,pow_norm_kth:1.0
+Qwen3-8B,128,Normalised power-law kernel (ours),gov_report_e/510f3bff47e64fd8de03466deb03947f1ed6ee87685fe3fb,pow_norm_kth:1.0
+Qwen3-8B,128,Normalised power-law kernel (ours),gov_report_e/6ef79996c146c061588377d597d61805a4b88e0dab0851c5,pow_norm_kth:1.0
+Qwen3-8B,128,Normalised power-law kernel (ours),gov_report_e/778aa903897024d2ad3ec44debf0c00f572f4bb446b13786,pow_norm_kth:1.0
+Qwen3-8B,128,Normalised power-law kernel (ours),gov_report_e/9390bf94b7a10035b814b9c7b3e1eb79c9f1415ace35b44a,pow_norm_kth:1.0
+Qwen3-8B,128,Normalised power-law kernel (ours),gov_report_e/966e3aa974ecc6c406ac789a802b6c290145282552ad4ab2,pow_norm_kth:1.0
+Qwen3-8B,128,Normalised power-law kernel (ours),gov_report_e/9e2f00f9d4e9260a36fd263ddfabad32e5b52bac4e3e4166,pow_norm_kth:1.0
+Qwen3-8B,128,Normalised power-law kernel (ours),gov_report_e/c5e2c9e4fb59bf37eeafcab5cc9dc3d18327eab8d5719587,pow_norm_kth:1.0
+Qwen3-8B,128,Normalised power-law kernel (ours),gov_report_e/d58fb219c1ed63c879b350f4b624008a423422dd2206869c,pow_norm_kth:1.0
+Qwen3-8B,128,Normalised power-law kernel (ours),gov_report_e/e19cfadbbc6c94cd84bacd6bd5bb0fef3158224e97965f8f,pow_norm_kth:1.0
+Qwen3-8B,128,Normalised power-law kernel (ours),qmsum/30051e7f58ab4869cb0d06c302b96d628ef87eec2d64fa4a,pow_norm_kth:1.0
+Qwen3-8B,128,Rank policy (appendix only),gov_report/12ad5b0b70969611c55885d07240169385511b1e2668e3f0,rank:8:2
+Qwen3-8B,128,Rank policy (appendix only),gov_report_e/1902e6908e7d9b96cfabbfd9fd507bb3b8fbcd0e310527f3,rank:4:2
+Qwen3-8B,128,Rank policy (appendix only),gov_report_e/2dcbd9bb3ba23090597032398d14e82e0935c9105220f5f1,rank:4:2
+Qwen3-8B,128,Rank policy (appendix only),gov_report_e/41c40bc8b19ff6458959bedb0b2bfd542c760ff4c09345a4,rank:4:2
+Qwen3-8B,128,Rank policy (appendix only),gov_report_e/510f3bff47e64fd8de03466deb03947f1ed6ee87685fe3fb,rank:4:2
+Qwen3-8B,128,Rank policy (appendix only),gov_report_e/6ef79996c146c061588377d597d61805a4b88e0dab0851c5,rank:4:2
+Qwen3-8B,128,Rank policy (appendix only),gov_report_e/778aa903897024d2ad3ec44debf0c00f572f4bb446b13786,rank:4:2
+Qwen3-8B,128,Rank policy (appendix only),gov_report_e/9390bf94b7a10035b814b9c7b3e1eb79c9f1415ace35b44a,rank:4:2
+Qwen3-8B,128,Rank policy (appendix only),gov_report_e/966e3aa974ecc6c406ac789a802b6c290145282552ad4ab2,rank:4:2
+Qwen3-8B,128,Rank policy (appendix only),gov_report_e/9e2f00f9d4e9260a36fd263ddfabad32e5b52bac4e3e4166,rank:4:2
+Qwen3-8B,128,Rank policy (appendix only),gov_report_e/c5e2c9e4fb59bf37eeafcab5cc9dc3d18327eab8d5719587,rank:4:2
+Qwen3-8B,128,Rank policy (appendix only),gov_report_e/d58fb219c1ed63c879b350f4b624008a423422dd2206869c,rank:4:2
+Qwen3-8B,128,Rank policy (appendix only),gov_report_e/e19cfadbbc6c94cd84bacd6bd5bb0fef3158224e97965f8f,rank:4:2
+Qwen3-8B,128,Rank policy (appendix only),qmsum/30051e7f58ab4869cb0d06c302b96d628ef87eec2d64fa4a,rank:4:2
+Qwen3-8B,128,"InfLLM (code, lru-s)",gov_report/12ad5b0b70969611c55885d07240169385511b1e2668e3f0,infllm_lrus:0.3
+Qwen3-8B,128,"InfLLM (code, lru-s)",gov_report_e/1902e6908e7d9b96cfabbfd9fd507bb3b8fbcd0e310527f3,infllm_lrus:0.3
+Qwen3-8B,128,"InfLLM (code, lru-s)",gov_report_e/2dcbd9bb3ba23090597032398d14e82e0935c9105220f5f1,infllm_lrus:0.1
+Qwen3-8B,128,"InfLLM (code, lru-s)",gov_report_e/41c40bc8b19ff6458959bedb0b2bfd542c760ff4c09345a4,infllm_lrus:0.3
+Qwen3-8B,128,"InfLLM (code, lru-s)",gov_report_e/510f3bff47e64fd8de03466deb03947f1ed6ee87685fe3fb,infllm_lrus:0.1
+Qwen3-8B,128,"InfLLM (code, lru-s)",gov_report_e/6ef79996c146c061588377d597d61805a4b88e0dab0851c5,infllm_lrus:0.1
+Qwen3-8B,128,"InfLLM (code, lru-s)",gov_report_e/778aa903897024d2ad3ec44debf0c00f572f4bb446b13786,infllm_lrus:0.3
+Qwen3-8B,128,"InfLLM (code, lru-s)",gov_report_e/9390bf94b7a10035b814b9c7b3e1eb79c9f1415ace35b44a,infllm_lrus:0.3
+Qwen3-8B,128,"InfLLM (code, lru-s)",gov_report_e/966e3aa974ecc6c406ac789a802b6c290145282552ad4ab2,infllm_lrus:0.1
+Qwen3-8B,128,"InfLLM (code, lru-s)",gov_report_e/9e2f00f9d4e9260a36fd263ddfabad32e5b52bac4e3e4166,infllm_lrus:0.3
+Qwen3-8B,128,"InfLLM (code, lru-s)",gov_report_e/c5e2c9e4fb59bf37eeafcab5cc9dc3d18327eab8d5719587,infllm_lrus:0.1
+Qwen3-8B,128,"InfLLM (code, lru-s)",gov_report_e/d58fb219c1ed63c879b350f4b624008a423422dd2206869c,infllm_lrus:0.3
+Qwen3-8B,128,"InfLLM (code, lru-s)",gov_report_e/e19cfadbbc6c94cd84bacd6bd5bb0fef3158224e97965f8f,infllm_lrus:0.1
+Qwen3-8B,128,"InfLLM (code, lru-s)",qmsum/30051e7f58ab4869cb0d06c302b96d628ef87eec2d64fa4a,infllm_lrus:0.1

@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "steer-kv"
+version = "0.1.0.dev0"
+description = "STEER: Selector-Tracked Eviction for Efficient Recall - trace-driven KV-page replacement for sparse-attention KV offloading, with frozen evidence"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT (code); CC-BY-4.0 (evidence data)" }
+authors = [{ name = "The STEER authors" }]
+dependencies = ["numpy>=1.24,<3"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+# GPU evidence code (steer.gpu); versions of the environment that produced the frozen systems evidence
+gpu = ["torch==2.6.*", "triton==3.2.*", "transformers==4.53.3", "setuptools"]
+
+[project.urls]
+Repository = "https://github.com/Wuhubing/STEER"
+
+[tool.setuptools.packages.find]
+include = ["steer", "steer.*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "tests"]
+addopts = "-m 'not gpu' -p no:cacheprovider"
+markers = ["gpu: needs CUDA, torch, triton and transformers (deselected by default; run with -m gpu)"]
+
+[tool.steer]
+# NumPy used for every committed evidence file (and the golden checks); CI should also run NumPy 1.26.
+numpy-evidence = "2.4.6"
+python-evidence = "3.11.18"
+evidence-commit = "e70636c9f8f6e35c1db47428eb003c5bc1ec88e0"

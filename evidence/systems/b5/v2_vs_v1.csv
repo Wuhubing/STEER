@@ -1,0 +1,21 @@
+config,R,policy,rounds,v2_over_v1_throughput,lo,hi,status
+Qwen3-0.6B 16K,16,allmiss,5,1.00578,1.00199,1.00957,resolved
+Qwen3-0.6B 16K,16,alloc_ema,5,1.03699,0.981895,1.0921,not resolved
+Qwen3-0.6B 16K,16,ema,5,1.07003,0.95362,1.16573,not resolved
+Qwen3-0.6B 16K,16,lru,5,1.04266,0.981454,1.10387,not resolved
+Qwen3-0.6B 16K,16,nofetch,5,0.999392,0.948748,1.04359,not resolved
+Qwen3-0.6B 16K,32,allmiss,5,1.00161,0.99906,1.00335,not resolved
+Qwen3-0.6B 16K,32,alloc_ema,5,1.05208,0.921023,1.1533,not resolved
+Qwen3-0.6B 16K,32,ema,5,1.03934,1.01376,1.06744,resolved
+Qwen3-0.6B 16K,32,lru,5,1.05242,1.02152,1.08404,resolved
+Qwen3-0.6B 16K,32,nofetch,5,0.954714,0.87093,1.03314,not resolved
+Qwen3-8B 16K,16,allmiss,5,1.00392,1.00304,1.00479,resolved
+Qwen3-8B 16K,16,alloc_ema,5,0.983567,0.955259,1.00609,not resolved
+Qwen3-8B 16K,16,ema,5,1.01785,1.00144,1.0352,resolved
+Qwen3-8B 16K,16,lru,5,0.974796,0.925065,1.01284,not resolved
+Qwen3-8B 16K,16,nofetch,5,1.00956,1.00133,1.0178,resolved
+Qwen3-8B 12K,32,allmiss,5,1.00279,1.00254,1.00304,resolved
+Qwen3-8B 12K,32,alloc_ema,5,1.01116,1.01012,1.0128,resolved
+Qwen3-8B 12K,32,ema,5,1.01541,1.01224,1.01772,resolved
+Qwen3-8B 12K,32,lru,5,1.00672,1.00421,1.00869,resolved
+Qwen3-8B 12K,32,nofetch,5,1.00712,1.00367,1.00978,resolved
