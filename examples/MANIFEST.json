@@ -1,0 +1,833 @@
+{
+ "schema": "steer-examples-manifest/1",
+ "format": "steer-eligible-sparse/1",
+ "generated_utc": "2026-12-02T19:47:58Z",
+ "data_scope": "dev documents only (data/dev, data/8b_dev); no held-out trace was read",
+ "source": {
+  "repo": "[research-repo]/rkv-v4",
+  "commit": "941f1216b29e6ec8560139c6e2e8e2295eed39e4",
+  "equivalent_evidence_commit": "evidence-v4@e70636c (identical sha256 for the files below)",
+  "sha256": {
+   "kvpolicy.py": "c821cf8d7ea5f87fd104c34e6f105ef557583a7d38ad900987c6d97ee534f937",
+   "kvpolicy_v2.py": "4bde6b006aa39ca7b1eff9ac1f6cb06ae0da3bb1d345fee5e706fb8ebdea3220",
+   "analysis_v3/c4_alloc.py": "c00b693e4cbb0670fb368f428f4d54532d53f945b300dd159bfa098b2cb7056c",
+   "results_v3/c4/dev/rows.csv.gz": "0739ba2cd3714e3b548781e6f0eb5b34ae6811ac62e62fa269e2b9ebbf10e5ba",
+   "results_v3/c4/8b/rows.csv.gz": "9e3f0d3efc36b6a9750fee3c56435694e056869d3707fc2efdd145841477bc12",
+   "splits/heldout_frozen_v3.json": "df267083acbf542186ba50a8544ed9499b0f5b7832f01f0b64f139be22068a85"
+  }
+ },
+ "environment": {
+  "host": "[lab-workstation]",
+  "python": "3.11.18",
+  "numpy": "2.4.6"
+ },
+ "format_doc": "eligible-sparse compact trace format (lossless for policies that read only eligible pages).\n\nA slice of one trace (a subset of layers, a contiguous step window) is stored per layer as:\n  * the pages selected at least once inside the slice, renumbered 0..C-1 in increasing original page id\n    (monotone, so every `-p` / `(l, p)` tie-break keeps its order);\n  * the float16 scores of those pages from the step of their first selection inside the slice onwards\n    (lower-triangular in time), stored step-major: for t in range(T): for c in 0..C-1 with first[c] <= t.\n\nnpz arrays (identical keys / dtypes to STEER docs/DATA.md and steer/trace.py; extra keys are ignored there)\n  format         str   \"steer-eligible-sparse/1\"\n  rid            str\n  ranked         int16 [T, L, K]   compact page ids (-1 = padding), selection order preserved\n  page_offsets   int64 [L+1]       layer l owns kept pages g in [page_offsets[l], page_offsets[l+1]); c = g - page_offsets[l]\n  orig_page_ids  int32 [N]         original page id of kept page g (strictly increasing within a layer)\n  first_step     int32 [N]         slice-relative step at which page g is first selected\n  score_offsets  int64 [N+1]       page g's scores are score_values[score_offsets[g]:score_offsets[g+1]],\n                                   one per step first_step[g] .. T-1 (page-major)\n  score_values   float16 [M]       scores copied bit for bit from the source trace\n  layers         int32 [L]         original layer index of each stored layer\n  step0          int64 []          original decode step of the slice's step 0\n  extras (W1 only): model str, T_orig int64, P_orig int64\n\ndecode() returns ranked [T, L, K] (local ids) and float32 scores [T, L, Cmax] with NaN for non-eligible\nentries, i.e. a valid `kvpolicy` trace whose eligible entries equal the source exactly (float16 -> float32 is exact).\nNot supported: signals that read non-eligible pages (the `allrank` percentile among all pages).\n",
+ "models": {
+  "qwen3_06b": {
+   "rid": "gov_report/0708332f2b27ef8843c261a207213212e80322ad79286259",
+   "hf_model": "Qwen/Qwen3-0.6B",
+   "source_trace": "data/dev/gov_report__0708332f2b27ef8843c261a207213212e80322ad79286259.npz",
+   "source_trace_sha256": "565623ade469d0e04c854e60cb3a1d676bebb28bc2c4e89a4335cbc00275b090",
+   "source_trace_bytes": 81024886,
+   "T": 950,
+   "L": 28,
+   "K": 64,
+   "P": 1459,
+   "doc_rule": "pilot-stage document forced into dev; the poster's real event (layer 0, page 1071) is in it (steer_repo_site_brainstorm.md \u00a72.1)",
+   "hero_layers": [
+    0,
+    23,
+    11
+   ],
+   "hero_rule": {
+    "rule": "layer 0 + the median and the highest layer by the committed dev curve's LRU miss rate at B96 (misses/accesses, kind=curve, this document); sorted ascending by (rate, layer); median = index (L-1)//2; STEER gains not looked at",
+    "rates_sorted": [
+     [
+      10,
+      0.0128125
+     ],
+     [
+      27,
+      0.012878289473684211
+     ],
+     [
+      0,
+      0.01399671052631579
+     ],
+     [
+      8,
+      0.01651315789473684
+     ],
+     [
+      4,
+      0.016661184210526314
+     ],
+     [
+      7,
+      0.024802631578947368
+     ],
+     [
+      15,
+      0.028717105263157894
+     ],
+     [
+      5,
+      0.02929276315789474
+     ],
+     [
+      3,
+      0.032384868421052634
+     ],
+     [
+      2,
+      0.03333881578947368
+     ],
+     [
+      1,
+      0.03787828947368421
+     ],
+     [
+      12,
+      0.040328947368421054
+     ],
+     [
+      9,
+      0.044638157894736845
+     ],
+     [
+      23,
+      0.051957236842105264
+     ],
+     [
+      18,
+      0.06411184210526316
+     ],
+     [
+      14,
+      0.07251644736842106
+     ],
+     [
+      17,
+      0.07536184210526316
+     ],
+     [
+      22,
+      0.07907894736842105
+     ],
+     [
+      13,
+      0.07990131578947368
+     ],
+     [
+      6,
+      0.08238486842105264
+     ],
+     [
+      21,
+      0.08963815789473684
+     ],
+     [
+      19,
+      0.0900328947368421
+     ],
+     [
+      20,
+      0.0915296052631579
+     ],
+     [
+      16,
+      0.11325657894736842
+     ],
+     [
+      26,
+      0.12284539473684211
+     ],
+     [
+      24,
+      0.1261842105263158
+     ],
+     [
+      25,
+      0.15307565789473684
+     ],
+     [
+      11,
+      0.17577302631578948
+     ]
+    ],
+    "median_layer": 23,
+    "highest_layer": 11
+   },
+   "window": {
+    "t0": 411,
+    "t1": 539,
+    "rule": "[T//2-64, T//2+64), cold cache, all layers"
+   }
+  },
+  "qwen3_8b": {
+   "rid": "gov_report_e/d58fb219c1ed63c879b350f4b624008a423422dd2206869c",
+   "hf_model": "Qwen/Qwen3-8B",
+   "source_trace": "data/8b_dev/gov_report_e__d58fb219c1ed63c879b350f4b624008a423422dd2206869c.npz",
+   "source_trace_sha256": "aa328d704a8f5b07d32aff6363f03e7e884ea111e3c0fc5605341e02de25b017",
+   "source_trace_bytes": 97154322,
+   "T": 1023,
+   "L": 36,
+   "K": 64,
+   "P": 1189,
+   "doc_rule": "median prompt_tokens among the 14 data/8b_dev documents: sort by (prompt_tokens, rid), take index (n-1)//2 (lower median)",
+   "hero_layers": [
+    0,
+    27,
+    33
+   ],
+   "hero_rule": {
+    "rule": "layer 0 + the median and the highest layer by the committed dev curve's LRU miss rate at B96 (misses/accesses, kind=curve, this document); sorted ascending by (rate, layer); median = index (L-1)//2; STEER gains not looked at",
+    "rates_sorted": [
+     [
+      4,
+      0.003146383186705767
+     ],
+     [
+      5,
+      0.003360215053763441
+     ],
+     [
+      3,
+      0.004200268817204301
+     ],
+     [
+      10,
+      0.008003421309872923
+     ],
+     [
+      2,
+      0.008064516129032258
+     ],
+     [
+      6,
+      0.009286412512218964
+     ],
+     [
+      1,
+      0.014616935483870967
+     ],
+     [
+      11,
+      0.017213465298142716
+     ],
+     [
+      35,
+      0.018588098729227762
+     ],
+     [
+      34,
+      0.019076857282502444
+     ],
+     [
+      30,
+      0.020604227761485825
+     ],
+     [
+      0,
+      0.02165811339198436
+     ],
+     [
+      25,
+      0.022070503421309874
+     ],
+     [
+      32,
+      0.026866446725317693
+     ],
+     [
+      28,
+      0.02805779569892473
+     ],
+     [
+      14,
+      0.028317448680351905
+     ],
+     [
+      22,
+      0.03193731671554252
+     ],
+     [
+      27,
+      0.03312866568914956
+     ],
+     [
+      12,
+      0.0334646871945259
+     ],
+     [
+      8,
+      0.036931818181818184
+     ],
+     [
+      23,
+      0.04325513196480939
+     ],
+     [
+      7,
+      0.051961143695014665
+     ],
+     [
+      16,
+      0.05490896871945259
+     ],
+     [
+      31,
+      0.06440921309872923
+     ],
+     [
+      21,
+      0.06983137829912023
+     ],
+     [
+      19,
+      0.07351234115347019
+     ],
+     [
+      26,
+      0.07554374389051809
+     ],
+     [
+      24,
+      0.08481488269794721
+     ],
+     [
+      29,
+      0.08591458944281524
+     ],
+     [
+      17,
+      0.08741141251221897
+     ],
+     [
+      18,
+      0.0882820136852395
+     ],
+     [
+      13,
+      0.0927572091886608
+     ],
+     [
+      20,
+      0.09530791788856305
+     ],
+     [
+      9,
+      0.09674364613880743
+     ],
+     [
+      15,
+      0.1018756109481916
+     ],
+     [
+      33,
+      0.11125366568914956
+     ]
+    ],
+    "median_layer": 27,
+    "highest_layer": 33
+   },
+   "window": {
+    "t0": 447,
+    "t1": 575,
+    "rule": "[T//2-64, T//2+64), cold cache, all layers"
+   }
+  }
+ },
+ "doc_selection_8b": {
+  "rule": "median prompt_tokens among the 14 data/8b_dev documents: sort by (prompt_tokens, rid), take index (n-1)//2 (lower median)",
+  "candidates_sorted": [
+   {
+    "rid": "gov_report_e/41c40bc8b19ff6458959bedb0b2bfd542c760ff4c09345a4",
+    "prompt_tokens": 12015,
+    "steps": 1023,
+    "subset": "dev"
+   },
+   {
+    "rid": "qmsum/30051e7f58ab4869cb0d06c302b96d628ef87eec2d64fa4a",
+    "prompt_tokens": 12496,
+    "steps": 1023,
+    "subset": "dev"
+   },
+   {
+    "rid": "gov_report/12ad5b0b70969611c55885d07240169385511b1e2668e3f0",
+    "prompt_tokens": 13795,
+    "steps": 1023,
+    "subset": "dev"
+   },
+   {
+    "rid": "gov_report_e/c5e2c9e4fb59bf37eeafcab5cc9dc3d18327eab8d5719587",
+    "prompt_tokens": 15378,
+    "steps": 1023,
+    "subset": "dev"
+   },
+   {
+    "rid": "gov_report_e/966e3aa974ecc6c406ac789a802b6c290145282552ad4ab2",
+    "prompt_tokens": 16228,
+    "steps": 1023,
+    "subset": "dev"
+   },
+   {
+    "rid": "gov_report_e/510f3bff47e64fd8de03466deb03947f1ed6ee87685fe3fb",
+    "prompt_tokens": 16691,
+    "steps": 1023,
+    "subset": "dev"
+   },
+   {
+    "rid": "gov_report_e/d58fb219c1ed63c879b350f4b624008a423422dd2206869c",
+    "prompt_tokens": 18004,
+    "steps": 1023,
+    "subset": "dev"
+   },
+   {
+    "rid": "gov_report_e/6ef79996c146c061588377d597d61805a4b88e0dab0851c5",
+    "prompt_tokens": 18552,
+    "steps": 1023,
+    "subset": "dev"
+   },
+   {
+    "rid": "gov_report_e/e19cfadbbc6c94cd84bacd6bd5bb0fef3158224e97965f8f",
+    "prompt_tokens": 19145,
+    "steps": 1023,
+    "subset": "dev"
+   },
+   {
+    "rid": "gov_report_e/2dcbd9bb3ba23090597032398d14e82e0935c9105220f5f1",
+    "prompt_tokens": 20021,
+    "steps": 1023,
+    "subset": "dev"
+   },
+   {
+    "rid": "gov_report_e/778aa903897024d2ad3ec44debf0c00f572f4bb446b13786",
+    "prompt_tokens": 21349,
+    "steps": 1023,
+    "subset": "dev"
+   },
+   {
+    "rid": "gov_report_e/9390bf94b7a10035b814b9c7b3e1eb79c9f1415ace35b44a",
+    "prompt_tokens": 23148,
+    "steps": 1023,
+    "subset": "dev"
+   },
+   {
+    "rid": "gov_report_e/9e2f00f9d4e9260a36fd263ddfabad32e5b52bac4e3e4166",
+    "prompt_tokens": 24980,
+    "steps": 1023,
+    "subset": "dev"
+   },
+   {
+    "rid": "gov_report_e/1902e6908e7d9b96cfabbfd9fd507bb3b8fbcd0e310527f3",
+    "prompt_tokens": 28605,
+    "steps": 1023,
+    "subset": "dev"
+   }
+  ],
+  "chosen_index": 6,
+  "chosen": "gov_report_e/d58fb219c1ed63c879b350f4b624008a423422dd2206869c"
+ },
+ "files": {
+  "examples/qwen3_06b_hero3.npz": {
+   "model": "qwen3_06b",
+   "slice": "hero3",
+   "bytes": 1663777,
+   "sha256": "c352e9e3da0d666e3f9d4544d06245d4ec83c96b7ae288edd4dd703983f3e9b4",
+   "layers": [
+    0,
+    11,
+    23
+   ],
+   "t0": 0,
+   "steps": 950,
+   "dense_bytes_raw": 8681100,
+   "compact_bytes_uncompressed": 2438908,
+   "ratio_dense_over_file": 5.217706459459411,
+   "ratio_dense_over_compact_uncompressed": 3.5594208555632276,
+   "pages_per_layer": [
+    253,
+    716,
+    388
+   ],
+   "mean_pages_per_layer": 452.3333333333333,
+   "eligible_scores": 1026168,
+   "eligible_fraction_f": 0.7960035682426405,
+   "orig_page_ids_example_layer0_has_1071": true,
+   "lossless_check": "ranked ids and float32 scores bit-equal on every eligible entry; kvpolicy.check_ranked/check_scores pass"
+  },
+  "examples/qwen3_06b_win128.npz": {
+   "model": "qwen3_06b",
+   "slice": "win128",
+   "bytes": 1284378,
+   "sha256": "cc65324361945736ced73a488bdbcf57bf70568c19bd74da3744ab7bc91aa2bd",
+   "layers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27
+   ],
+   "t0": 411,
+   "steps": 128,
+   "dense_bytes_raw": 10916864,
+   "compact_bytes_uncompressed": 1932114,
+   "ratio_dense_over_file": 8.499728273140773,
+   "ratio_dense_over_compact_uncompressed": 5.650217326720887,
+   "pages_per_layer": [
+    141,
+    197,
+    186,
+    168,
+    151,
+    164,
+    226,
+    168,
+    142,
+    182,
+    144,
+    430,
+    188,
+    271,
+    272,
+    172,
+    389,
+    295,
+    248,
+    333,
+    339,
+    331,
+    273,
+    217,
+    409,
+    470,
+    371,
+    132
+   ],
+   "mean_pages_per_layer": 250.32142857142858,
+   "eligible_scores": 680429,
+   "eligible_fraction_f": 0.7584322389071194,
+   "orig_page_ids_example_layer0_has_1071": true,
+   "lossless_check": "ranked ids and float32 scores bit-equal on every eligible entry; kvpolicy.check_ranked/check_scores pass"
+  },
+  "examples/qwen3_8b_hero3.npz": {
+   "model": "qwen3_8b",
+   "slice": "hero3",
+   "bytes": 1682785,
+   "sha256": "e3b76fd7832efb0e23c67c1a5e0d1a22381954ada5f4d2e141f7d4c0158acffb",
+   "layers": [
+    0,
+    27,
+    33
+   ],
+   "t0": 0,
+   "steps": 1023,
+   "dense_bytes_raw": 7690914,
+   "compact_bytes_uncompressed": 2427470,
+   "ratio_dense_over_file": 4.5703485590850885,
+   "ratio_dense_over_compact_uncompressed": 3.1682838510877582,
+   "pages_per_layer": [
+    338,
+    360,
+    652
+   ],
+   "mean_pages_per_layer": 450.0,
+   "eligible_scores": 1006489,
+   "eligible_fraction_f": 0.7287853444842692,
+   "orig_page_ids_example_layer0_has_1071": true,
+   "lossless_check": "ranked ids and float32 scores bit-equal on every eligible entry; kvpolicy.check_ranked/check_scores pass"
+  },
+  "examples/qwen3_8b_win128.npz": {
+   "model": "qwen3_8b",
+   "slice": "win128",
+   "bytes": 1147840,
+   "sha256": "0349dc43ebe4bed736caee1e69ffa96c7113a545ef84ec6a232ff2bcb9b3ae3d",
+   "layers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35
+   ],
+   "t0": 447,
+   "steps": 128,
+   "dense_bytes_raw": 11547648,
+   "compact_bytes_uncompressed": 1807770,
+   "ratio_dense_over_file": 10.060328965709507,
+   "ratio_dense_over_compact_uncompressed": 6.387786056854578,
+   "pages_per_layer": [
+    169,
+    140,
+    114,
+    104,
+    100,
+    100,
+    121,
+    221,
+    144,
+    175,
+    105,
+    110,
+    116,
+    170,
+    123,
+    175,
+    130,
+    167,
+    137,
+    148,
+    185,
+    153,
+    119,
+    141,
+    186,
+    134,
+    186,
+    153,
+    125,
+    200,
+    137,
+    182,
+    141,
+    230,
+    119,
+    142
+   ],
+   "mean_pages_per_layer": 147.27777777777777,
+   "eligible_scores": 566329,
+   "eligible_fraction_f": 0.8344861019426631,
+   "orig_page_ids_example_layer0_has_1071": false,
+   "lossless_check": "ranked ids and float32 scores bit-equal on every eligible entry; kvpolicy.check_ranked/check_scores pass"
+  },
+  "release/qwen3_06b_full_compact.npz": {
+   "model": "qwen3_06b",
+   "slice": "full_compact",
+   "bytes": 15754340,
+   "sha256": "6be864325f355586f927d648f304983b46d3ccdac44740e70ff1a2caef25af6d",
+   "layers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27
+   ],
+   "t0": 0,
+   "steps": 950,
+   "dense_bytes_raw": 81023600,
+   "compact_bytes_uncompressed": 22591674,
+   "ratio_dense_over_file": 5.142938390310226,
+   "ratio_dense_over_compact_uncompressed": 3.586436312776114,
+   "pages_per_layer": [
+    253,
+    385,
+    318,
+    349,
+    313,
+    390,
+    417,
+    375,
+    228,
+    326,
+    256,
+    716,
+    324,
+    467,
+    445,
+    316,
+    643,
+    499,
+    481,
+    589,
+    619,
+    553,
+    483,
+    388,
+    717,
+    788,
+    601,
+    287
+   ],
+   "mean_pages_per_layer": 447.35714285714283,
+   "eligible_scores": 9493049,
+   "eligible_fraction_f": 0.7977553215627284,
+   "orig_page_ids_example_layer0_has_1071": true,
+   "lossless_check": "ranked ids and float32 scores bit-equal on every eligible entry; kvpolicy.check_ranked/check_scores pass"
+  },
+  "release/qwen3_8b_full_compact.npz": {
+   "model": "qwen3_8b",
+   "slice": "full_compact",
+   "bytes": 17649005,
+   "sha256": "97a5ca0bece128796876e7612bee6700bbc2e736e057945695be28b1a456687a",
+   "layers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35
+   ],
+   "t0": 0,
+   "steps": 1023,
+   "dense_bytes_raw": 92290968,
+   "compact_bytes_uncompressed": 25355402,
+   "ratio_dense_over_file": 5.2292448214502745,
+   "ratio_dense_over_compact_uncompressed": 3.6398936999697344,
+   "pages_per_layer": [
+    338,
+    271,
+    222,
+    170,
+    162,
+    181,
+    231,
+    419,
+    335,
+    485,
+    228,
+    251,
+    273,
+    537,
+    304,
+    553,
+    414,
+    533,
+    567,
+    474,
+    600,
+    489,
+    323,
+    384,
+    608,
+    298,
+    535,
+    360,
+    345,
+    594,
+    276,
+    487,
+    333,
+    652,
+    264,
+    301
+   ],
+   "mean_pages_per_layer": 383.25,
+   "eligible_scores": 10210105,
+   "eligible_fraction_f": 0.7233856850884396,
+   "orig_page_ids_example_layer0_has_1071": true,
+   "lossless_check": "ranked ids and float32 scores bit-equal on every eligible entry; kvpolicy.check_ranked/check_scores pass"
+  }
+ },
+ "notes": [
+  "compact = eligible-sparse: lossless for LRU, Belady, score EMA (z, all/selected modes), pool_run lru/belady/ema-z; NOT for allrank (the frozen P4 signal), whose golden numbers come from the original format only",
+  "win128 is a cold-cache replay of steps [t0, t1): a new legal trace, not a reproduction of the headline tables",
+  "release/*.npz are for a GitHub Release, not the git main tree"
+ ]
+}
