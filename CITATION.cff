@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use STEER, its code or its evidence, please cite it as below."
+title: "STEER: Selector-Tracked Eviction for Efficient Recall"
+abstract: >-
+  STEER is a KV-page replacement policy for the GPU page cache of sparse-attention KV offloading. It refreshes every
+  resident page's selector score at every decode step and evicts the page with the lowest smoothed score. The
+  repository contains the NumPy reference implementation, frozen evidence from preregistered held-out tests, a
+  one-command CPU reproduction and an interactive browser simulator. MIT 6.5940 (TinyML and Efficient Deep Learning),
+  Project 10.
+type: software
+authors:
+  - given-names: Jiayu
+    family-names: Li
+  - given-names: Mingxi
+    family-names: Wang
+  - given-names: Weibing
+    family-names: Wang
+  - given-names: Xiaoyang
+    family-names: Wu
+  - given-names: Xihang
+    family-names: Yu
+repository-code: "https://github.com/Wuhubing/STEER"
+url: "https://wuhubing.github.io/STEER/"
+license: MIT
+version: 0.1.0.dev0
+date-released: 2026-12-02
+keywords:
+  - KV cache
+  - sparse attention
+  - cache replacement
+  - KV offloading
+  - TinyML

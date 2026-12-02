@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STEER · Selector-Tracked Eviction</title>
+<meta name="description" content="STEER: Selector-Tracked Eviction for Efficient Recall. Interactive offline demo of KV-page eviction on sparse-attention KV offloading, replaying real Qwen3 dev traces with an exact JavaScript port of the Python simulator.">
+<meta name="steer-build" content="{{BUILD_META}}">
+<style>
+/*{{CSS}}*/
+</style>
+</head>
+<body data-ready="0">
+<a class="skip" href="#demo">Skip to the live demo</a>
+<header class="topbar">
+  <a class="brand" href="#top">STEER</a>
+  <nav aria-label="Sections">
+    <a href="#demo">Live demo</a><a href="#method">Method</a><a href="#findings">Findings</a><a href="#pay">When does it pay?</a><a href="#repro">Reproduce</a><a href="#limits">Limitations</a>
+  </nav>
+  <button class="theme-btn" id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button>
+</header>
+
+<main id="top">
+<!-- ============================================================ HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <p class="kicker">MIT 6.5940 · Project 10 · sparse-attention KV offloading</p>
+    <h1><span class="acc">STEER</span>: Selector-Tracked Eviction for Efficient Recall</h1>
+    <p class="authors">Jiayu Li · Mingxi Wang · Weibing Wang · Xiaoyang Wu · Xihang Yu</p>
+    <p class="lede">When a sparse-attention selector (Quest) picks the top pages each decode step, LRU only remembers <em>when</em> a resident page was last picked. STEER keeps an EMA of <em>every</em> resident page's current selector score. On {{c:heldout.summary.distinct_docs}} unseen documents (preregistered), it closes {{c:heldout.summary.steer_G_min}}–{{c:heldout.summary.steer_G_max}} of the LRU→Bélády miss gap with {{c:heldout.summary.steer_docs_worse}} documents worse than LRU; an online cross-layer slot pool raises the repeat-miss reduction to {{c:heldout.v3_06b.B96.steer_pool.repeat_miss_reduction}} (0.6B) / {{c:heldout.v3_8b.B96.steer_pool.repeat_miss_reduction}} (8B).</p>
+    <div class="cta">
+      <a class="btn primary" href="#demo">▶ Live demo</a>
+      <a class="btn" href="#repro">⌘ Reproduce in 10 s</a>
+      <a class="btn" href="{{POSTER_HREF}}" target="_blank" rel="noopener">📄 Poster PDF</a>
+      <a class="btn" href="https://github.com/Wuhubing/STEER" target="_blank" rel="noopener">GitHub · Wuhubing/STEER</a>
+    </div>
+  </div>
+  <figure class="hero-anim card" aria-labelledby="hero-cap-t">
+    <div class="hero-anim-head">
+      <h2 id="hero-cap-t">The moment LRU gets it wrong</h2>
+      <button class="icon-btn" id="hero-play" type="button" aria-label="Pause animation">⏸</button>
+    </div>
+    <svg id="hero-svg" viewBox="0 0 560 300" role="img" aria-label="Real event: Qwen3-0.6B dev document 0708332f, layer 0, page 1071, budget 96 pages. LRU evicts page 1071 at step 129 and misses it at step 138; STEER keeps it."></svg>
+    <figcaption><span id="hero-cap" aria-live="polite">Loading the real trace…</span>
+      <span class="tag dev">dev trace · not held-out</span> <span class="muted">Qwen3-0.6B · doc 0708332f · layer 0 · B = 96 pages</span></figcaption>
+  </figure>
+</section>
+
+<!-- ============================================================ DEMO -->
+<section id="demo" class="section">
+  <div class="sec-head">
+    <h2>Live demo</h2>
+    <div class="model-switch" role="radiogroup" aria-label="Model">
+      <button type="button" role="radio" aria-checked="true" data-model="06b">Qwen3-0.6B · 28 layers</button>
+      <button type="button" role="radio" aria-checked="false" data-model="8b">Qwen3-8B · 36 layers</button>
+    </div>
+  </div>
+  <p class="muted small">Every number below is computed in your browser by <code>sim.mjs</code>, an exact JavaScript port of the Python simulator (0 diff on every golden count and eviction hash), replaying real Quest selection traces of one dev document per model. <span id="model-status" class="status"></span></p>
+  <div class="tabs" role="tablist" aria-label="Demo views">
+    <button role="tab" type="button" id="tab-views" aria-selected="true" aria-controls="panel-views">Two Views</button>
+    <button role="tab" type="button" id="tab-market" aria-selected="false" aria-controls="panel-market">Slot Market</button>
+    <button role="tab" type="button" id="tab-sweep" aria-selected="false" aria-controls="panel-sweep">Budget Sweep</button>
+  </div>
+
+  <!-- ---------------- Tab 1: Two Views -->
+  <div class="panel" id="panel-views" role="tabpanel" aria-labelledby="tab-views">
+    <div class="controls">
+      <div class="ctl-group">
+        <button class="icon-btn" id="tv-play" type="button" aria-label="Play">▶</button>
+        <button class="icon-btn" id="tv-back" type="button" aria-label="Step back">◀︎</button>
+        <button class="icon-btn" id="tv-fwd" type="button" aria-label="Step forward">▶︎|</button>
+        <label>speed <select id="tv-speed"><option value="4">4 steps/s</option><option value="10" selected>10 steps/s</option><option value="25">25 steps/s</option><option value="60">60 steps/s</option></select></label>
+      </div>
+      <div class="ctl-group">
+        <span class="lbl">budget B</span>
+        <div class="seg" id="tv-budget" role="radiogroup" aria-label="Budget in pages per layer"></div>
+      </div>
+      <div class="ctl-group">
+        <span class="lbl">layer</span>
+        <div class="seg" id="tv-layer" role="radiogroup" aria-label="Hero layer"></div>
+      </div>
+      <label class="toggle"><input type="checkbox" id="tv-sel"> Selected-only lens</label>
+    </div>
+    <div class="scrub"><input type="range" id="tv-t" min="0" max="949" value="0" aria-label="Decode step"><span id="tv-tlabel" class="mono">step 0</span></div>
+    <div class="views">
+      <div class="view">
+        <div class="view-head"><span class="sw lru"></span><b>LRU lens</b> <span class="muted">— sees only “last picked” (dots)</span></div>
+        <canvas id="cv-lru" height="300" aria-label="LRU cache slots over the last 48 steps"></canvas>
+        <div class="counter"><span>repeat misses <b id="c-lru-rm">0</b></span><span>regretted evictions <b id="c-lru-rg">0</b></span></div>
+      </div>
+      <div class="view">
+        <div class="view-head"><span class="sw steer" id="sw-right"></span><b id="right-title">STEER lens</b> <span class="muted" id="right-sub">— EMA of the selector score, every resident page</span></div>
+        <canvas id="cv-steer" height="300" aria-label="STEER cache slots over the last 48 steps, coloured by score EMA"></canvas>
+        <div class="counter"><span>repeat misses <b id="c-st-rm">0</b></span><span>regretted evictions <b id="c-st-rg">0</b></span></div>
+      </div>
+    </div>
+    <div class="legend small">
+      <span><i class="lg dot"></i> picked this step (hit)</span><span><i class="lg load"></i> loaded (miss)</span>
+      <span><i class="lg x reg"></i> evicted &amp; re-picked within 32 steps (regret)</span><span><i class="lg x"></i> evicted</span>
+      <span><i class="lg ramp"></i> STEER EMA low → high</span><span class="muted">rows = cache slots, columns = last 48 decode steps; click a cell to follow that page</span>
+    </div>
+    <p class="note" id="sel-note" hidden>Selected-only lens: the same EMA, but updated only on the pages picked at each step (unselected pages keep stale values, α = <span id="sel-alpha">0.7</span>). Dev-set ablation at B = 96 over 14 documents: {{c:dev.ladder.0.6b.B96.selected_only.repeat_miss_reduction}} (0.6B) / {{c:dev.ladder.8b.B96.selected_only.repeat_miss_reduction}} (8B) repeat misses vs LRU — worse than random eviction ({{c:dev.main.0.6b.B96.random.repeat_miss_reduction}} / {{c:dev.main.8b.B96.random.repeat_miss_reduction}}). Refreshing the <em>unselected</em> pages is the point.</p>
+    <div class="grid2">
+      <div class="card sub">
+        <h3>Cumulative repeat misses <span class="muted small">(whole slice; cursor = current step)</span></h3>
+        <svg id="tv-cum" viewBox="0 0 520 210" class="chart" role="img" aria-label="Cumulative repeat misses per policy"></svg>
+        <div class="legend small" id="tv-cum-legend"></div>
+      </div>
+      <div class="card sub">
+        <h3>Follow a page: <span id="fp-title" class="mono">layer 0 · page 1071</span></h3>
+        <svg id="tv-follow" viewBox="0 0 520 210" class="chart" role="img" aria-label="Selector z signal and STEER EMA of the followed page"></svg>
+        <div class="legend small"><span><i class="lg line z"></i> z(t) current normalised score</span><span><i class="lg line ema"></i> STEER EMA (while resident)</span><span><i class="lg tick"></i> picked</span><span class="muted">z = 0 is the K-th (last selected) page's score</span></div>
+      </div>
+    </div>
+    <p class="honest">Single dev trace slice; headline results come from {{c:heldout.summary.distinct_docs}} unseen documents below. STEER α = <span id="tv-alpha">0.5</span><span id="tv-alpha-note"> (frozen for this budget on dev documents).</span></p>
+  </div>
+
+  <!-- ---------------- Tab 2: Slot Market -->
+  <div class="panel" id="panel-market" role="tabpanel" aria-labelledby="tab-market" hidden>
+    <div class="controls">
+      <div class="ctl-group">
+        <button class="icon-btn" id="sm-play" type="button" aria-label="Play">▶</button>
+        <button class="icon-btn" id="sm-reset" type="button" aria-label="Restart">↺</button>
+      </div>
+      <div class="ctl-group"><span class="lbl">budget B</span><div class="seg" id="sm-budget" role="radiogroup" aria-label="Uniform budget per layer"></div></div>
+      <div class="ctl-group"><span class="lbl">β (exploration)</span><div class="seg" id="sm-beta" role="radiogroup" aria-label="Pool beta"></div></div>
+    </div>
+    <p class="label-strip">128-step cold-cache dev window · live pool-z (dev z-signal; frozen preregistered P4 uses allrank)</p>
+    <div class="conserve"><div class="conserve-bar"><div id="sm-fill"></div></div><span id="sm-sum" class="mono">Σ slots = L × B</span></div>
+    <div class="market">
+      <div class="card sub market-bars">
+        <div class="hscroll"><canvas id="cv-market" height="260" aria-label="Slots held by each layer"></canvas></div>
+        <div class="legend small"><span><i class="lg outline"></i> uniform budget B</span><span><i class="lg heat"></i> bar colour = running miss rate m<sub>layer</sub> (low → high)</span><span>▲▼ bought / sold slots over the last 8 steps</span></div>
+        <div class="scrub"><input type="range" id="sm-t" min="0" max="127" value="0" aria-label="Window step"><span id="sm-tlabel" class="mono">step 0 / 128</span></div>
+      </div>
+      <div class="card sub">
+        <h3>Cumulative repeat misses in the window</h3>
+        <svg id="sm-cum" viewBox="0 0 420 230" class="chart" role="img" aria-label="Cumulative repeat misses: uniform STEER, live pool-z, global Bélády"></svg>
+        <div class="legend small"><span><i class="lg line steer"></i> Uniform STEER</span><span><i class="lg line pool"></i> Live pool-z</span><span><i class="lg line bel"></i> Global Bélády</span></div>
+        <p class="small muted" id="sm-beta-note">β = 0 / 0.5 / 2.0 are shown for exploration on a dev slice; β was frozen on dev documents before the preregistered test (frozen P4 β for this model: <b id="sm-frozen-beta">0.5</b>, allrank signal).</p>
+      </div>
+    </div>
+    <div class="card settle" id="sm-settle">
+      <h3>Settlement</h3>
+      <div class="settle-grid">
+        <div><div class="k">This 128-step window (dev, live pool-z)</div><div id="st-window" class="v">—</div></div>
+        <div><div class="k">Whole dev document, golden replay (frozen P4, allrank)</div><div id="st-doc" class="v">—</div></div>
+        <div><div class="k">Preregistered test, 21 unseen docs per model (B = 96)</div><div class="v">ΔG vs uniform EMA {{c:heldout.v3_06b.B96.dG_steer_pool_minus_steer}} (0.6B) / {{c:heldout.v3_8b.B96.dG_steer_pool_minus_steer}} (8B); {{c:heldout.v3_06b.B96.steer_pool_share_of_offline_alloc_gain}} / {{c:heldout.v3_8b.B96.steer_pool_share_of_offline_alloc_gain}} of the offline per-layer allocation gain</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ---------------- Tab 3: Budget sweep -->
+  <div class="panel" id="panel-sweep" role="tabpanel" aria-labelledby="tab-sweep" hidden>
+    <div class="controls">
+      <div class="ctl-group"><span class="lbl">layer</span><div class="seg" id="bs-layer" role="radiogroup" aria-label="Hero layer"></div></div>
+      <label class="grow">budget B <input type="range" id="bs-b" min="0" max="10" value="4" aria-label="Budget"> <b id="bs-blabel" class="mono">96</b> pages</label>
+    </div>
+    <div class="grid2">
+      <div class="card sub"><h3>Repeat-miss reduction vs LRU</h3><svg id="bs-red" viewBox="0 0 520 230" class="chart" role="img" aria-label="Repeat-miss reduction versus budget"></svg></div>
+      <div class="card sub"><h3>Miss rate (misses / accesses)</h3><svg id="bs-rate" viewBox="0 0 520 230" class="chart" role="img" aria-label="Miss rate versus budget"></svg></div>
+    </div>
+    <div class="legend small"><span><i class="lg line lru"></i> LRU</span><span><i class="lg line steer"></i> STEER</span><span><i class="lg line sel"></i> Selected-only EMA</span><span><i class="lg line bel"></i> Bélády (offline optimum)</span></div>
+    <div id="bs-table" class="tbl-wrap"></div>
+    <p class="honest">Whole-trace replay of one hero layer of one dev document (budgets = the committed dev curve grid). Headline results come from the preregistered unseen documents below.</p>
+  </div>
+</section>
+
+<!-- ============================================================ METHOD -->
+<section id="method" class="section">
+  <h2>Method</h2>
+  <div class="formula card sub">
+    <div><span class="f">z<sub>p</sub>(t) = (s<sub>p</sub>(t) − s<sub>K</sub>(t)) / (s<sub>1</sub>(t) − s<sub>K</sub>(t) + ε)</span><span class="muted small">selector score of resident page p, normalised so the K-th picked page sits at 0 and the top page at 1</span></div>
+    <div><span class="f">v<sub>p</sub> ← α·v<sub>p</sub> + (1 − α)·z<sub>p</sub>(t) &nbsp; for <b>every</b> resident page, every step</span><span class="muted small">evict the smallest v; the pool variant ranks pages of all layers by v + β·m<sub>layer</sub></span></div>
+  </div>
+  <div class="cards3">
+    <article class="card mcard">
+      <h3>① Observation rule</h3>
+      <p>Score EMA of every resident page at every step (not only the picked ones). Source: our work; preregistered held-out tests.</p>
+      <p class="gain">G {{c:heldout.v3_06b.B96.steer.G}} / {{c:heldout.v3_8b.B96.steer.G}} · repeat misses −{{c:heldout.v3_06b.B96.steer.repeat_miss_reduction}} / −{{c:heldout.v3_8b.B96.steer.repeat_miss_reduction}} (v3, 0.6B / 8B, B = 96)</p>
+      <p class="small muted">Current score alone: G {{c:heldout.v1.B96.current_score.G}} / {{c:heldout.8b.B96.current_score.G}}. The P2 kernel on the same signal adds ΔG {{c:heldout.v3_06b.B96.dG_p2_minus_steer}} / {{c:heldout.v3_8b.B96.dG_p2_minus_steer}}.</p>
+    </article>
+    <article class="card mcard">
+      <h3>② Cross-layer capacity</h3>
+      <p>Static per-layer allocation from offline curves is prior work; combined with STEER it gives ΔG {{c:heldout.v1.B96.dG_alloc_steer_minus_steer}} / {{c:heldout.8b.B96.dG_alloc_steer_minus_steer}}. STEER-Pool is an online global pool with equal total slots and no offline statistics.</p>
+      <p class="gain">STEER-Pool: ΔG {{c:heldout.v3_06b.B96.dG_steer_pool_minus_steer}} / {{c:heldout.v3_8b.B96.dG_steer_pool_minus_steer}} vs uniform STEER; {{c:heldout.v3_06b.B96.steer_pool_share_of_offline_alloc_gain}} / {{c:heldout.v3_8b.B96.steer_pool_share_of_offline_alloc_gain}} of the offline allocation gain (B = 96)</p>
+      <p class="small muted">Preregistered v3 test, 21 documents on each model.</p>
+    </article>
+    <article class="card mcard">
+      <h3>③ Fused kernel v2</h3>
+      <p>Policy update fused into the paging kernel (Qwen3-8B, 12K context, batch 32; CUDA-event component timing).</p>
+      <p class="gain">STEER − LRU policy phase: {{ci:systems.kernel.steer_minus_lru_ms_v2}} ms/step (v1: {{c:systems.kernel.steer_minus_lru_ms_v1}}); throughput ÷ LRU {{ci:systems.kernel.steer_ratio_v2}}</p>
+      <p class="small muted">The STEER-Pool GPU path is a Torch implementation outside the fused kernel and has lower end-to-end throughput than LRU (see Limitations).</p>
+    </article>
+  </div>
+</section>
+
+<!-- ============================================================ FINDINGS -->
+<section id="findings" class="section">
+  <h2>Findings</h2>
+  <div class="card sub">
+    <h3>{{c:heldout.summary.distinct_docs}} unseen documents, preregistered ({{c:heldout.summary.doc_model_evaluations}} document × model evaluations)</h3>
+    <p class="small muted">G = share of the LRU→Bélády miss gap closed (LRU = 0, Bélády = 1), with 95% intervals; budget B = 96 pages per layer; replay on fixed Quest selection traces.</p>
+    <div class="hscroll">{{FOREST}}</div>
+  </div>
+  <div class="grid2 wide-left">
+    <div class="card sub">
+      <h3>Information ablation ladder</h3>
+      <p class="small muted">Repeat-miss reduction vs LRU on the 14 dev documents per model (tuning stage, B = 96). <span class="sw b06"></span> Qwen3-0.6B <span class="sw b8"></span> Qwen3-8B</p>
+      <div class="hscroll">{{LADDER}}</div>
+      <p class="small">Stale information is worse than none: the selected-only EMA loses to random eviction on {{c:dev.ladder.0.6b.B96.selected_only.docs_worse}}/14 documents each.</p>
+    </div>
+    <div class="card sub">
+      <h3>0.6B vs 8B layers <span class="tag dev">dev-set descriptive statistic</span></h3>
+      <div class="hscroll">{{HETERO}}</div>
+      <p class="small">Per-layer LRU miss rate range on dev documents (B = 96): max/min {{c:dev.layer_heterogeneity.0.6b.max_over_min}} (0.6B) vs {{c:dev.layer_heterogeneity.8b.max_over_min}} (8B); coefficient of variation {{c:dev.layer_heterogeneity.0.6b.cv}} vs {{c:dev.layer_heterogeneity.8b.cv}}; the quarter of layers with the highest miss rate holds {{c:dev.layer_heterogeneity.0.6b.top_quarter_gap_share}} vs {{c:dev.layer_heterogeneity.8b.top_quarter_gap_share}} of the LRU–Bélády gap.</p>
+      <p class="small">8B layers are more heterogeneous on dev documents (max/min per-layer LRU miss rate {{c:dev.layer_heterogeneity.8b.max_over_min}} vs {{c:dev.layer_heterogeneity.0.6b.max_over_min}}), and the cross-layer gain is larger on the preregistered test (ΔG {{c:heldout.v3_8b.B96.dG_steer_pool_minus_steer}} vs {{c:heldout.v3_06b.B96.dG_steer_pool_minus_steer}}).</p>
+      <p class="small muted">Descriptive only: not in the paper's claim list, not a held-out result, and not a causal explanation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ WHEN DOES IT PAY -->
+<section id="pay" class="section">
+  <h2>When does it pay?</h2>
+  <p class="muted">Fewer misses only matter when page transfer is a large share of the step. Everything here is measured throughput ÷ LRU on one GPU type (RTX 6000 Ada, PCIe 4.0 ×16) — no extrapolation outside the measured range.</p>
+  <div class="grid2 wide-left">
+    <div class="card sub">
+      <h3>(a) Throughput ÷ LRU vs transfer share s</h3>
+      <div class="controls">
+        <div class="ctl-group" id="pay-link"><span class="lbl">real link</span><div class="seg text" id="pay-pcie" role="radiogroup" aria-label="Real link preset"></div><span class="lbl">simulated slow link (delay ns/byte)</span><div class="seg" id="pay-slow" role="radiogroup" aria-label="Simulated slow link preset"></div></div>
+        <label class="grow">s <input type="range" id="pay-s" min="0" max="80" value="11" aria-label="LRU transfer share in percent"> <b id="pay-slabel" class="mono">11%</b></label>
+      </div>
+      <svg id="pay-svg" viewBox="0 0 560 300" class="chart" role="img" aria-label="Measured throughput relative to LRU versus transfer share, with idealized reference curves"></svg>
+      <div class="legend small"><span><i class="lg dot steer"></i> STEER</span><span><i class="lg dot alloc"></i> Static alloc + STEER</span><span><i class="lg dot bel"></i> Bélády</span><span><i class="lg line dash"></i> idealized reference 1/(1 − s·r): linear cost model, no policy overhead — not a prediction</span></div>
+      <div id="pay-read" class="readout" aria-live="polite"></div>
+      <p class="small">PCIe 4.0 ×16 (measured {{c:systems.pcie.peak_GBps}} GB/s copy peak), Qwen3-0.6B batch 32, s = {{c:systems.d4.control.transfer_share}}: STEER {{c:systems.pcie.batch_06b.R32.ema.ratio}}, Static alloc + STEER {{c:systems.pcie.batch_06b.R32.alloc_ema.ratio}}, Bélády {{c:systems.pcie.batch_06b.R32.belady.ratio}}. Simulated slow link (real-hardware timing, delay injected per missed byte), s = {{c:systems.slow_link.transfer_share_min}}–{{c:systems.slow_link.transfer_share_max}}: STEER {{c:systems.slow_link.ema.ratio_at_min_share}} → {{c:systems.slow_link.ema.ratio_at_max_share}}, Static alloc + STEER {{c:systems.slow_link.alloc_ema.ratio_at_min_share}} → {{c:systems.slow_link.alloc_ema.ratio_at_max_share}}, Bélády {{c:systems.slow_link.belady.ratio_at_min_share}} → {{c:systems.slow_link.belady.ratio_at_max_share}}.</p>
+      <p class="small muted">D4, real bandwidth contention: an interfering copy stream at up to {{c:systems.d4.75.interferer_GBps}} GB/s (75% of peak) kept the LRU transfer share at or below {{c:systems.d4.max_transfer_share}}; measured minus predicted {{c:systems.d4.mmp_min}} to {{c:systems.d4.mmp_max}} percentage points. The high-s points come from the simulated slow link only.</p>
+    </div>
+    <div class="card sub">
+      <h3>(b) KV-slot bytes at equal misses</h3>
+      <p class="label-strip">slot-equivalent conversion in replay — not device memory</p>
+      <div class="controls">
+        <div class="ctl-group"><span class="lbl">model</span><div class="seg" id="kv-model" role="radiogroup" aria-label="Model"><button type="button" data-v="8b" aria-checked="true" role="radio">Qwen3-8B</button><button type="button" data-v="06b" aria-checked="false" role="radio">Qwen3-0.6B</button></div></div>
+        <div class="ctl-group"><span class="lbl">B</span><div class="seg" id="kv-b" role="radiogroup" aria-label="Budget"><button type="button" data-v="96" aria-checked="true" role="radio">96</button><button type="button" data-v="128" aria-checked="false" role="radio">128</button></div></div>
+        <label class="grow">batch <input type="range" id="kv-batch" min="1" max="32" value="1" aria-label="Batch size"> <b id="kv-batchlabel" class="mono">1</b></label>
+      </div>
+      <div id="kv-na" class="na" hidden>not computed for 0.6B</div>
+      <div class="tbl-wrap" id="kv-wrap"><table class="kv" id="kv-table">
+        <thead><tr><th></th><th>slots / seq</th><th>MiB / seq <small class="muted">(LRU; others Δ)</small></th><th>saved</th><th>× batch (MiB) <small class="muted">(LRU; others Δ)</small></th></tr></thead>
+        <tbody>
+          <tr data-b="96"><td>LRU</td><td>{{c:kv_slots.8b.B96.lru.slots}}</td><td>{{c:kv_slots.8b.B96.lru.mib}}</td><td>—</td><td class="xb" data-mib="216">—</td></tr>
+          <tr data-b="96"><td>STEER</td><td>{{c:kv_slots.8b.B96.steer.slots}}</td><td>−{{c:kv_slots.8b.B96.steer.saved_mib}}</td><td>{{c:kv_slots.8b.B96.steer.saved_share}}</td><td class="xb" data-mib="-9">—</td></tr>
+          <tr data-b="96"><td>Static alloc + STEER</td><td>{{c:kv_slots.8b.B96.alloc_steer.slots}}</td><td>−{{c:kv_slots.8b.B96.alloc_steer.saved_mib}}</td><td>{{c:kv_slots.8b.B96.alloc_steer.saved_share}}</td><td class="xb" data-mib="-13.5">—</td></tr>
+          <tr data-b="128" hidden><td>LRU</td><td>{{c:kv_slots.8b.B128.lru.slots}}</td><td>{{c:kv_slots.8b.B128.lru.mib}}</td><td>—</td><td class="xb" data-mib="288">—</td></tr>
+          <tr data-b="128" hidden><td>STEER</td><td>{{c:kv_slots.8b.B128.steer.slots}}</td><td>−{{c:kv_slots.8b.B128.steer.saved_mib}}</td><td>{{c:kv_slots.8b.B128.steer.saved_share}}</td><td class="xb" data-mib="-15.75">—</td></tr>
+          <tr data-b="128" hidden><td>Static alloc + STEER</td><td>{{c:kv_slots.8b.B128.alloc_steer.slots}}</td><td>−{{c:kv_slots.8b.B128.alloc_steer.saved_mib}}</td><td>{{c:kv_slots.8b.B128.alloc_steer.saved_share}}</td><td class="xb" data-mib="-34">—</td></tr>
+        </tbody>
+      </table></div>
+      <p class="small mono">saved slots × {{c:kv_slots.8b.page_bytes}} B per page per layer (16 tokens × K,V × 8 heads × 128 dim × bf16); × batch is a linear conversion.</p>
+      <p class="small muted">KV-slot bytes, slot-equivalent: {{c:kv_slots.8b.saved_share_min}}–{{c:kv_slots.8b.saved_share_max}} fewer slots at the same or fewer misses than LRU in trace replay. On the GPU, a fixed KV-slot budget fits {{c:systems.d2.extra_seqs_min}}–{{c:systems.d2.extra_seqs_max}} more sequences, at throughput ÷ LRU {{c:systems.d2.ratio_min}}–{{c:systems.d2.ratio_max}}. Equal-miss GPU checks: {{of:systems.checks.equal_miss}} (STEER has exceptions at B = 128).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ REPRO -->
+<section id="repro" class="section">
+  <h2>Reproducibility</h2>
+  <div class="badges">
+    <span class="badge">888 tests passing</span>
+    <span class="badge">JS = Python · 0 diff</span>
+    <span class="badge">{{of:systems.checks.token_identical}} token-identical</span>
+    <span class="badge">{{of:systems.checks.gpu_equals_simulator}} GPU = simulator</span>
+  </div>
+  <div class="grid2">
+    <div class="card sub">
+      <h3>Four commands, CPU only</h3>
+<pre class="cli"><span class="c"># clone and install (NumPy is the only dependency)</span>
+git clone https://github.com/Wuhubing/STEER.git &amp;&amp; cd STEER
+pip install -e .
+python reproduce.py           <span class="c"># about 10 s: evidence hashes, live replays vs golden, tables</span>
+node tools/check_parity.mjs   <span class="c"># browser simulator = Python, 0 diff</span></pre>
+      <p class="small muted">Deeper tiers: <code>python reproduce.py --tables</code>, <code>python tools/check_claims.py</code>, <code>pytest</code>, and whole-document replays with <code>--full</code>.</p>
+    </div>
+    <div class="card sub">
+      <h3>Recorded run embedded at build time</h3>
+      {{REPRO}}
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ LIMITATIONS -->
+<section id="limits" class="section">
+  <h2>Limitations — what we do not claim</h2>
+  <ul class="limits">
+    <li>All miss counts are replays on fixed Quest selection traces: changing the eviction policy does not regenerate tokens. GPU runs confirm {{of:systems.checks.token_identical}} token-identical outputs and {{of:systems.checks.gpu_equals_simulator}} GPU = simulator miss counts.</li>
+    <li>Fewer misses are not a general throughput claim. On a real PCIe 4.0 ×16 link the transfer share stayed at or below {{c:systems.d4.max_transfer_share}} and STEER measured {{c:systems.pcie.batch_06b.R32.ema.ratio}} throughput ÷ LRU; the larger ratios come from a simulated slow link.</li>
+    <li>KV-slot figures are a slot-equivalent conversion in replay, not measured device memory, and are not computed for 0.6B.</li>
+    <li>STEER-Pool runs on the GPU as a Torch implementation outside the fused kernel; end to end it has lower throughput than LRU (for example {{ci:systems.pool_torch.Qwen3-0.6B_16K.R16.ref_v2}} throughput ÷ LRU on Qwen3-0.6B, 16K, batch 16).</li>
+    <li>System measurements cover one GPU type; several runs were on a CPU-contended host. Intervals are over runs, not documents.</li>
+    <li>The demo replays dev documents only. Layer-heterogeneity numbers are dev-set descriptive statistics and are not causal.</li>
+    <li>Static per-layer allocation is prior work; our contributions are the observation rule, the online pool and the fused kernel.</li>
+  </ul>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-grid">
+    <div>
+      <b>License.</b> Code MIT; evidence data CC-BY-4.0.<br>
+      <b>Cite.</b>
+<pre class="cite">@misc{steer2026,
+  title  = {STEER: Selector-Tracked Eviction for Efficient Recall},
+  author = {Jiayu Li and Mingxi Wang and Weibing Wang and Xiaoyang Wu and Xihang Yu},
+  note   = {MIT 6.5940 Project 10},
+  year   = {2026},
+  url    = {https://github.com/Wuhubing/STEER}
+}</pre>
+    </div>
+    <div class="small muted">
+      Numbers on this page are generated from <code>site/claims.json</code> ({{c:heldout.summary.distinct_docs}} held-out documents; hover a number for its claim and evidence file). Demo data: real Qwen3 dev traces in <code>examples/</code>. Works offline from <code>file://</code>.<br>
+      <span class="mono" id="build-foot">{{BUILD_FOOT}}</span>
+    </div>
+  </div>
+</footer>
+<div id="tip" class="tip" role="tooltip" hidden></div>
+<!--{{SCRIPTS}}-->
+</body>
+</html>

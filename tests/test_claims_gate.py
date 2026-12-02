@@ -55,7 +55,8 @@ def test_kv_slot_label(built):
     ("Status: in progress.", "in progress"),
     ("Numbers TBD.", "TBD"),
     ("Ran on " + "wu" + "lab7.", "lab host name"),            # fragments: no sensitive literal in this file
-    ("User " + "Wei" + "Bing2 ran it.", "lab account name"),
+    ("Login as " + "wei" + "bing@host first.", "lab account name"),
+    ("Run with sudo -u " + "wei" + "bing now.", "lab account name"),
     ("Card GPU-1a2b3c4d.", "GPU UUID prefix 'GPU-'"),
     ("On a slow link STEER gains more.", "'slow link' not labelled simulated"),
     ("STEER saves 4–12 % of memory.", "4–12 % not labelled KV-slot bytes"),
@@ -73,6 +74,7 @@ def test_lint_flags(text, rule):
     "On a simulated slow link the ratio is 1.072.",
     "It needs 4–12 % fewer KV-slot bytes.",
     "The demo replays a dev trace, not a held-out trace.",
+    "Authors: Jiayu Li, Mingxi Wang, " + "Wei" + "bing Wang, Xiaoyang Wu, Xihang Yu.",
 ])
 def test_lint_exempts(text):
     assert [h for h in check_claims.lint_text(text, "X.md") if h[0] == "FAIL"] == []

@@ -19,7 +19,7 @@ G1b wording
       'cost-free' — unless the sentence explicitly negates it ('not faster', 'we do not claim a speedup') or quotes it
       as a banned word;
     * FAIL on status placeholders ('coming soon', 'in progress', 'TBD') and lab-sensitive residue (the lab
-      workstation's host name, the lab account name, 'GPU-' as in GPU UUIDs, plus every token / UUID listed in the
+      workstation's host name, the lab account name in account / path context, 'GPU-' as in GPU UUIDs, plus every token / UUID listed in the
       maintainer's local tools/redactions.local.json when present) — never exempt;
     * FAIL when 'slow link' is not labelled simulated, when a 4–12 % figure is not labelled KV-slot bytes, when
       'memory saving' appears without 'slot-equivalent' / 'KV-slot', or when one sentence pairs 'held-out', 'trace'
@@ -382,7 +382,9 @@ NEVER_EXEMPT = [
     ("TBD", re.compile(r"\bTBD\b")),
     # host / account names are assembled from fragments so that this public file does not itself contain them
     ("lab host name", re.compile("wu" + "lab", re.I)),
-    ("lab account name", re.compile("wei" + "bing", re.I)),
+    # account name only in account / path context, so the author's full name ("W. Wang" spelled out) is allowed
+    ("lab account name", re.compile(r"(?:/(?:data|home|users|Users)/|~|\busers/|-u\s+|\buser(?:name)?[=:]\s*)"
+                                    + "wei" + "bing" + r"\b|\b" + "wei" + "bing" + r"\d*@", re.I)),
     ("GPU UUID prefix 'GPU-'", re.compile(r"GPU-")),
 ]
 LOCAL_RULES = ROOT / "tools" / "redactions.local.json"

@@ -5,13 +5,28 @@
 | Data | Where | License |
 |---|---|---|
 | Frozen evidence: per-document × per-layer miss tables, committed result tables, systems summaries, preregistration files | `evidence/` | CC-BY-4.0 (`LICENSE-DATA`) |
-| Dev trace slices (one dev document per model, compact format) | `examples/` (added by the slice export step) | CC-BY-4.0 |
-| Whole dev traces (compact format) | release assets (planned) | CC-BY-4.0 |
+| Dev trace slices (one dev document per model, compact format; 4 slices, 5.78 MB in total) | `examples/` (`MANIFEST.json`, `golden.json`) | CC-BY-4.0 |
+| Whole dev traces (compact format, `*_full_compact.npz`) | GitHub Release assets, used by `python reproduce.py --full` (not tracked in git) | CC-BY-4.0 |
 
 Only **dev (tuning) documents** are published as traces. **Held-out traces are not published.** The held-out results
 can be recomputed exactly from the miss tables in `evidence/heldout/` without any trace, and keeping the held-out
 documents separate from dev is part of the preregistration protocol. Researchers who need raw held-out traces can
 contact the authors.
+
+### Example slices in `examples/`
+
+| File | Content | Used by |
+|---|---|---|
+| `qwen3_06b_hero3.npz` | Qwen3-0.6B dev document, layers 0 / 11 / 23, all 950 decode steps | `reproduce.py` [1/3] hero-layer replays |
+| `qwen3_8b_hero3.npz` | Qwen3-8B dev document, layers 0 / 27 / 33, all 1023 decode steps | `reproduce.py` [1/3] hero-layer replays |
+| `qwen3_06b_win128.npz` | Qwen3-0.6B, all 28 layers, a 128-step window (decode steps 411–539) | live pool-z replay (cold cache) |
+| `qwen3_8b_win128.npz` | Qwen3-8B, all 36 layers, a 128-step window (decode steps 447–575) | live pool-z replay (cold cache) |
+
+`examples/golden.json` holds the expected miss counts and eviction-sequence / per-step miss sha256 for every replay
+of these slices; `examples/MANIFEST.json` holds their sha256. The slices are compact traces, so the frozen P4 rule
+(`signal="allrank"`, which reads never-selected pages) cannot be replayed on them: the live 128-step pool replay uses
+the dev z-signal pool (`pool-z`), and the frozen P4 row appears in `golden.json` only as a value computed on the
+original dense trace. Neither is a held-out result.
 
 Upstream sources: document texts come from LongBench (MIT per its repository). Traces were collected with Qwen3-0.6B
 and Qwen3-8B (Apache-2.0). Model revisions and the dataset revision are recorded in `evidence/prereg/splits/*.json`.

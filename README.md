@@ -1,69 +1,250 @@
 # STEER: Selector-Tracked Eviction for Efficient Recall
 
-> **Status: repository skeleton (pre-release).** The one-command `reproduce.py`, the dev trace examples, the results
-> table generated from `evidence/`, and the project website / demo will be added before the first release. Numbers
-> below are quoted from the frozen evidence. They are not hand-maintained elsewhere.
+**MIT 6.5940 (TinyML and Efficient Deep Learning) · Project 10**
+
+[![Live Interactive Demo](https://img.shields.io/badge/Live_Interactive_Demo-wuhubing.github.io%2FSTEER-2b6cb0)](https://wuhubing.github.io/STEER/)
+[![Poster PDF](https://img.shields.io/badge/Poster-PDF-6b46c1)](docs/poster.pdf)
+[![License: MIT + CC-BY-4.0](https://img.shields.io/badge/License-MIT_%2B_CC--BY--4.0-green)](#dual-license-and-citation)
+[![Tests: 888 passing](https://img.shields.io/badge/tests-888_passing-brightgreen)](tests/)
+[![JS = Python (0 diff)](https://img.shields.io/badge/JS_%3D_Python-0_diff-success)](tools/check_parity.mjs)
+[![CI](https://github.com/Wuhubing/STEER/actions/workflows/ci.yml/badge.svg)](https://github.com/Wuhubing/STEER/actions/workflows/ci.yml)
+
+**[▶ Live Interactive Demo](https://wuhubing.github.io/STEER/)** · **[Poster PDF](docs/poster.pdf)** ·
+**[Evidence map](docs/EVIDENCE.md)** · **[Method](docs/METHOD.md)** · **[Limitations](docs/LIMITATIONS.md)**
 
 In sparse-attention KV offloading, the selector (Quest-style page scores) decides at every decode step which KV pages
 attention reads, and the GPU holds only a small page cache. STEER is a replacement policy for that cache. It refreshes
 **every resident page's** selector score at every step, not only the pages that were just selected, and evicts the page
-with the lowest smoothed score. On **63 unseen documents in three preregistered held-out tests** (Qwen3-0.6B and
-Qwen3-8B, replay on fixed selection traces, B = 96 slots per layer), this closes about **27–28 % of the LRU-to-Bélády
-miss gap** (repeat-miss reduction 10.9–11.6 %; every document had fewer misses than LRU). A cross-layer slot pool that uses no offline
-per-layer statistics raises the repeat-miss reduction to **16.3 % / 20.5 %** on the third held-out set.
+with the lowest smoothed score. A cross-layer slot pool (STEER-Pool) moves slots between layers online, with no offline
+per-layer statistics.
 
-## Repository layout
+<!-- BEGIN generated:headline -->
+* **63 unseen documents, three preregistered held-out tests (84 document × model evaluations).** STEER's gap closed G = 0.272–0.281 (fraction of the LRU → Bélády miss gap; repeat-miss reduction 10.9%–11.6%); documents worse than LRU: 0.
+<!-- END generated:headline -->
 
-```
-steer/            core package (NumPy only)
-  trace.py          dense .npz traces + lossless eligible-sparse compact format
-  policies.py       policy family: LRU, FIFO, LFU, LRU-2, ARC, Random, SIEVE, S3-FIFO, score EMA (STEER),
-                    selected-only EMA, power-law kernel, InfLLM / ArkVale ports, Bélády
-  simulate.py       one-layer trace replay
-  allocate.py       static per-layer slot allocation
-  pool.py           global cross-layer slot pool (P4) with explicit float32 semantics
-  audit_replay.py   independently written, stdlib-only audit replay
-  stats.py tables.py  metrics, LODO, paired bootstrap; recompute the reported tables from evidence/
-  gpu/              optional GPU evidence code (pip install .[gpu]); never imported by `import steer`
-evidence/         frozen evidence from the research commit; 8 files privacy-redacted (MANIFEST.json, PROVENANCE.md)
-docs/             METHOD.md, LIMITATIONS.md, DATA.md, REPRODUCE_GPU.md
-tests/            CPU tests; GPU tests are marked `gpu` and deselected by default
-tools/            freeze_evidence.py (rebuild / verify evidence/ against the original history)
-```
+All miss results are **replays on fixed Quest selection traces** (one selector, Qwen3-0.6B and Qwen3-8B, B = 96 slots
+per layer). Changing the policy never regenerates tokens. Read [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md) before
+quoting any number.
 
-## Quickstart (CPU, NumPy only)
+## 10-Second CPU Quickstart
 
 ```bash
-pip install -e ".[test]"
-python -m steer.tables          # recompute the held-out, main and ablation tables from evidence/ (tolerance 0)
-pytest                          # CPU test suite (GPU tests deselected)
+git clone https://github.com/Wuhubing/STEER.git
+cd STEER
+pip install -e .
+python reproduce.py
+```
+
+NumPy is the only dependency; no GPU, no network, nothing is downloaded. `python reproduce.py` (= `--quick`) checks
+the evidence hashes, replays real dev-trace slices live against golden results, recomputes the held-out and dev tables
+from the frozen miss logs and checks the KV-slot bytes. Abridged output of a real run on a laptop CPU:
+
+```text
+STEER reproduce · evidence e70636c · numpy 2.4.6 · python 3.11.18 · mode quick (CPU, offline)
+[0/3] Evidence integrity ........ 102/102 evidence files sha256 OK · 4/4 example slices OK   PASS  (0.0 s)
+[1/3] Live replay on real dev traces (examples/, dev documents only — not held-out)
+      Qwen3-0.6B dev doc 0708332f · hero layers {0, 11, 23} · full 950 steps · B=96 (+ B=128 checked)
+        layer policy                          misses  repeat  repeat-miss vs LRU  golden  committed-curve
+        L0    LRU                                851     598                   —  ✓       ✓ (evidence/pool/c4_dev_rows.csv.gz)
+        L0    Selected-only EMA (α 0.7)         2510    2257             -277.4%  ✓       n/a (not in the committed curve grid)
+        L0    STEER score EMA (frozen α 0.5)     743     490              +18.1%  ✓       ✓ (evidence/pool/c4_dev_rows.csv.gz)
+        L0    Bélády (offline optimum)           509     256              +57.2%  ✓       ✓ (evidence/pool/c4_dev_rows.csv.gz)
+        ...
+      → 89/89 replay checks pass   PASS  (5.6 s)
+[2/3] Tables recomputed from frozen per-doc × layer miss logs (no replay)
+      ...
+      → 6/6 tables: every value == evidence/*.csv (tolerance 0; recomputed vs committed)   PASS  (3.5 s)
+[3/3] KV-slot bytes (8B, slot-equivalent conversion in replay — not device memory)
+      ...
+      GPU verification (frozen records): 607/607 token-identical ✓ · 64/64 GPU = simulator ✓
+      → 4/4 checks   PASS  (0.0 s)
+ALL PASS (102/102 checks) in 9.2 s
+```
+
+The single-document dev slices in section [1/3] are a live sanity check of the replay code. They are cold-cache
+windows, so their percentages are not the headline numbers; those come from the tables below.
+
+## Key Results at a Glance
+
+Every number in this section is generated by `tools/build_claims.py` from `evidence/` and inserted by
+`python docs/build_docs_tables.py`; `python tools/check_claims.py` rebuilds and compares them with tolerance 0. Each
+number's evidence file, columns and evidence strength are listed in [`docs/EVIDENCE.md`](docs/EVIDENCE.md).
+
+### 1. Preregistered held-out tests (63 unseen documents)
+
+<!-- BEGIN generated:heldout -->
+| Held-out set | Model | Method | G (gap closed) | Repeat-miss reduction | Docs better than LRU |
+|---|---|---|---|---|---|
+| v1 | Qwen3-0.6B | STEER (score EMA, every resident page, every step) | 0.281 [0.277, 0.285] | 11.6% [11.4, 11.8] | 21/21 |
+| v1 | Qwen3-0.6B | Static per-layer alloc + STEER (equal total slots) | 0.402 [0.394, 0.409] | 16.6% [16.2, 17.0] | 21/21 |
+| 8b | Qwen3-8B | STEER (score EMA, every resident page, every step) | 0.272 [0.269, 0.276] | 10.9% [10.7, 11.1] | 21/21 |
+| 8b | Qwen3-8B | Static per-layer alloc + STEER (equal total slots) | 0.524 [0.515, 0.532] | 21.0% [20.6, 21.4] | 21/21 |
+| v3_06b | Qwen3-0.6B | STEER (score EMA, every resident page, every step) | 0.281 [0.279, 0.283] | 11.4% [11.3, 11.6] | 21/21 |
+| v3_06b | Qwen3-0.6B | STEER observation rule + P2 normalised power-law kernel | 0.328 [0.324, 0.333] | 13.3% [13.1, 13.6] | 21/21 |
+| v3_06b | Qwen3-0.6B | Static per-layer alloc + STEER (equal total slots) | 0.406 [0.394, 0.417] | 16.5% [16.0, 17.0] | 21/21 |
+| v3_06b | Qwen3-0.6B | STEER-Pool (P4 global percentile pool, equal total slots) | 0.400 [0.394, 0.406] | 16.3% [16.0, 16.5] | 21/21 |
+| v3_06b | Qwen3-0.6B | Bélády (offline optimum, replay reference) | 1.000 [1.000, 1.000] | 40.6% [40.3, 41.0] | 21/21 |
+| v3_8b | Qwen3-8B | STEER (score EMA, every resident page, every step) | 0.277 [0.274, 0.280] | 11.1% [10.9, 11.3] | 21/21 |
+| v3_8b | Qwen3-8B | STEER observation rule + P2 normalised power-law kernel | 0.320 [0.315, 0.325] | 12.8% [12.6, 13.1] | 21/21 |
+| v3_8b | Qwen3-8B | Static per-layer alloc + STEER (equal total slots) | 0.534 [0.524, 0.544] | 21.4% [20.9, 21.9] | 21/21 |
+| v3_8b | Qwen3-8B | STEER-Pool (P4 global percentile pool, equal total slots) | 0.510 [0.492, 0.528] | 20.5% [19.7, 21.2] | 21/21 |
+| v3_8b | Qwen3-8B | Bélády (offline optimum, replay reference) | 1.000 [1.000, 1.000] | 40.1% [39.7, 40.4] | 21/21 |
+
+B = 96 slots per layer; replay on fixed Quest selection traces; 95% CIs from a paired document bootstrap. Generated by `tools/build_claims.py` from `evidence/`.
+<!-- END generated:heldout -->
+
+Paired differences (B = 96, same documents):
+
+<!-- BEGIN generated:heldout_deltas -->
+| Comparison | Set | ΔG [95% CI] | Docs with fewer misses |
+|---|---|---|---|
+| Static alloc + STEER − STEER | v1 | +0.120 [+0.113, +0.128] | 21/21 |
+| Static alloc + STEER − STEER | 8b | +0.252 [+0.243, +0.260] | 21/21 |
+| Static alloc + STEER − STEER | v3_06b | +0.125 [+0.113, +0.137] | 21/21 |
+| Static alloc + STEER − STEER | v3_8b | +0.257 [+0.249, +0.265] | 21/21 |
+| STEER-Pool − STEER | v3_06b | +0.119 [+0.114, +0.125] | 21/21 |
+| STEER-Pool − STEER | v3_8b | +0.233 [+0.217, +0.249] | 21/21 |
+| P2 − STEER | v3_06b | +0.048 [+0.044, +0.051] | 21/21 |
+| P2 − STEER | v3_8b | +0.043 [+0.040, +0.046] | 21/21 |
+<!-- END generated:heldout_deltas -->
+
+### 2. Information ablation: what the policy needs to observe (dev set)
+
+The *selected-only* rung updates a page's EMA only when it is selected; STEER also refreshes unselected resident pages.
+That one change moves the rule from below random eviction to above every other online rung.
+
+<!-- BEGIN generated:dev_ladder -->
+| Rung (dev, B = 96) | 0.6B repeat-miss reduction | 0.6B G | 8B repeat-miss reduction | 8B G |
+|---|---|---|---|---|
+| Selected-only z-EMA (stale unselected pages) | −67.6% | −1.627 | −85.6% | −2.132 |
+| Random (5 seeds, mean) | −26.3% | −0.633 | −28.9% | −0.721 |
+| LRU | 0.0% | 0.000 | 0.0% | 0.000 |
+| InfLLM port (code, lru-s) | 0.4% | 0.010 | 0.2% | 0.004 |
+| InfLLM port (paper Eq. 1) | 1.1% | 0.026 | 1.0% | 0.024 |
+| ArkVale port (2 + 2 pinned pages) | 8.9% | 0.215 | 7.8% | 0.193 |
+| Current score only | 10.0% | 0.240 | 8.9% | 0.221 |
+| STEER (score EMA) | 11.6% | 0.279 | 10.9% | 0.272 |
+| P2 normalised power-law kernel | 13.3% | 0.320 | 12.8% | 0.319 |
+| Static per-layer alloc (offline, LODO) + STEER | 16.7% | 0.402 | 20.2% | 0.504 |
+| Bélády (offline optimum) | 41.5% | 1.000 | 40.2% | 1.000 |
+
+Tuning-stage analysis on 14 dev documents per model (LODO parameter choice); not a held-out result.
+<!-- END generated:dev_ladder -->
+
+### 3. Qwen3-8B KV-slot bytes at equal misses
+
+Smallest searched per-sequence slot count with no more misses than LRU, converted at 64 KiB per page and layer.
+These are **KV-slot bytes: a slot-equivalent conversion in replay, not device memory**.
+
+<!-- BEGIN generated:kv_slot_bytes -->
+| Qwen3-8B, budget | Policy | KV slots / seq | Saved MiB / seq | Saved share |
+|---|---|---|---|---|
+| B96 | LRU | 3456 | — | — |
+| B96 | STEER | 3312 | 9.00 | 4.2% |
+| B96 | Static alloc + STEER | 3240 | 13.50 | 6.25% |
+| B128 | LRU | 4608 | — | — |
+| B128 | STEER | 4356 | 15.75 | 5.5% |
+| B128 | Static alloc + STEER | 4064 | 34.00 | 11.8% |
+
+KV-slot bytes: slot-equivalent conversion in replay — not device memory.
+<!-- END generated:kv_slot_bytes -->
+
+### 4. Throughput vs LRU: real PCIe 4.0 vs simulated slow link
+
+On the real PCIe 4.0 link the visible transfer share is small, and STEER's throughput ratio vs LRU stays close to 1
+(negative on 8B). We make no end-to-end throughput claim for real PCIe.
+
+<!-- BEGIN generated:pcie -->
+| Configuration (real PCIe 4.0 ×16) | Batch | Policy | LRU transfer share | Throughput ÷ LRU [95% CI] |
+|---|---|---|---|---|
+| Qwen3-0.6B | 32 | STEER | 11.4% | +0.1% [+0.1, +0.1] |
+| Qwen3-0.6B | 32 | Static alloc + STEER | 11.4% | +0.6% [+0.6, +0.7] |
+| Qwen3-0.6B | 32 | Bélády | 11.4% | +4.2% [+4.2, +4.3] |
+| Qwen3-8B | 16 | STEER | 5.2% | −0.5% [−0.6, −0.4] |
+| Qwen3-8B, 12K context | 32 | STEER | 6.2% | −0.2% [−0.2, −0.2] |
+
+Measured link peak 26.29 GB/s (83.5% of the PCIe 4.0 ×16 rate). Relative change of throughput vs LRU, intervals over runs; clean large-batch configurations quoted in the claims audit. Generated by `docs/build_docs_tables.py` from `site/claims.json` records.
+<!-- END generated:pcie -->
+
+On a *simulated* slow link (real-hardware timing with delay injected per missed byte; not a real slow link and no
+bandwidth contention), the ratio grows with the transfer share:
+
+<!-- BEGIN generated:simulated_slow_link -->
+| LRU transfer share | STEER | Static alloc + STEER | Bélády |
+|---|---|---|---|
+| 21% | +1.3% [+1.2, +1.3] | +2.3% [+2.2, +2.3] | +8.1% [+8.0, +8.2] |
+| 35% | +2.9% [+2.8, +3.0] | +4.7% [+4.7, +4.8] | +14.6% [+14.6, +14.7] |
+| 52% | +5.0% [+5.0, +5.1] | +8.0% [+8.0, +8.1] | +23.5% [+23.4, +23.6] |
+| 69% | +7.2% [+7.1, +7.2] | +11.3% [+11.3, +11.4] | +33.6% [+33.5, +33.7] |
+
+Throughput ÷ LRU (relative change, 95% CI over runs), Qwen3-0.6B batch 32, simulated slow link (real-hardware timing, delay injected per missed byte; not a real slow link).
+<!-- END generated:simulated_slow_link -->
+
+### 5. GPU verification
+
+<!-- BEGIN generated:gpu_checks -->
+| GPU verification (frozen records, RTX 6000 Ada) | Result | Evidence file |
+|---|---|---|
+| Generated tokens identical to the LRU reference run of the same batch | 607/607 | `evidence/systems/b_systems/b1_correctness.csv` |
+| Selected pages identical to the LRU reference run | 607/607 | `evidence/systems/b_systems/b1_correctness.csv` |
+| GPU miss counts equal to the CPU simulator (fixed KV-slot budget runs) | 64/64 | `evidence/systems/d2/checks.csv` |
+| Equal-miss check held (policy misses not above LRU) | 37/41 | `evidence/systems/d2/equal_miss.csv` |
+<!-- END generated:gpu_checks -->
+
+The token-identity result holds under this implementation's interface (selection does not depend on cache contents,
+and selected pages are always loaded). See [`docs/REPRODUCE_GPU.md`](docs/REPRODUCE_GPU.md).
+
+## Repository Map
+
+```
+steer/            core package (NumPy only): policies, one-layer replay, static allocation, STEER-Pool (P4),
+                  independent stdlib audit replay, stats + table recomputation; steer/gpu/ = optional GPU code
+examples/         4 real dev-trace slices (compact format, about 5.8 MB) + golden.json + MANIFEST.json
+evidence/         102 frozen evidence files from the research commit (sha256 in MANIFEST.json, PROVENANCE.md)
+reproduce.py      one-command CPU reproduction (--quick default, --tables, --full)
+site/             interactive website: browser simulator sim.mjs (zero-diff vs Python), claims.json
+tests/            CPU test suite (GPU tests marked `gpu`, deselected by default)
+tools/            build_claims.py, check_claims.py (claims gate), check_parity.mjs (JS = Python), freeze_evidence.py
+docs/             METHOD, LIMITATIONS, DATA, REPRODUCE_GPU, EVIDENCE (+ build_docs_tables.py)
 ```
 
 ```python
-import numpy as np
-from steer import simulate, pool_run, load_trace
+from steer import simulate, load_trace
 
-R, S, rid = load_trace("examples/<slice>.npz")          # dense or compact trace
-lru   = simulate(R[:, 0], S[:, 0], 96, "lru")
-ema   = simulate(R[:, 0], S[:, 0], 96, "ema", alpha=0.5, signal="z", mode="all")
-opt   = simulate(R[:, 0], None,    96, "belady")
+R, S, rid = load_trace("examples/qwen3_06b_hero3.npz")      # dense or compact trace
+lru  = simulate(R[:, 0], S[:, 0], 96, "lru")
+ema  = simulate(R[:, 0], S[:, 0], 96, "ema", alpha=0.5, signal="z", mode="all")   # STEER
+opt  = simulate(R[:, 0], None,    96, "belady")
 ```
 
-## Evidence and integrity
+## Four Reproducibility Tiers
 
-* `evidence/` holds 102 files copied from the research commit `e70636c` (sha256 per file in `evidence/MANIFEST.json`,
-  checked by `tests/test_evidence_manifest.py`). `evidence/PROVENANCE.md` gives the registration → evaluation
-  timeline and how to verify each file.
-* Two independent replays cross-check each other (`steer.simulate` vs `steer.audit_replay`).
-* Tables are recomputed from per-document × per-layer miss logs and compared byte for byte with the committed CSVs.
+| Tier | What it reproduces | Command | Needs | Time |
+|---|---|---|---|---|
+| **T1** quick | evidence hashes, live replays of the dev slices vs golden, held-out / dev tables from the frozen miss logs, KV-slot bytes | `python reproduce.py` | CPU, NumPy | about 10 s |
+| **T2** tables + claims | T1 tables only (`--tables`); every README / docs / website number rebuilt from `evidence/` and cross-checked; full test suite; browser simulator vs Python | `python reproduce.py --tables` · `python tools/check_claims.py` · `pytest` · `node tools/check_parity.mjs` | CPU, NumPy, Node.js ≥ 18 | about 1–2 min |
+| **T3** full dev traces | whole-document replays of the two released compact dev traces | `python reproduce.py --full --release-dir release/` | the `*_full_compact.npz` GitHub Release assets in `release/` | minutes |
+| **T4** GPU | GPU tests (batched path = simulator, v2 kernel = v1 decisions, pool on GPU = replay); the frozen systems records come from this code | `CUDA_VISIBLE_DEVICES=0 pytest -m gpu` | `pip install -e ".[gpu,test]"`, CUDA GPU | see [`docs/REPRODUCE_GPU.md`](docs/REPRODUCE_GPU.md) |
 
-## Scope
+Boundaries: held-out traces are not published (the held-out tables are recomputed from the frozen per-document ×
+per-layer miss logs, which needs no trace); `--full` exits with code 2 and downloads nothing if the Release assets are
+absent; the timed GPU sweeps themselves are recorded only as frozen CSVs in `evidence/systems/`. See
+[`docs/DATA.md`](docs/DATA.md).
 
-All miss results are replays on fixed Quest selection traces with one selector, two models from one family and one
-GPU type. The systems results (PCIe, *simulated slow link*, KV-slot budget) are reported as throughput ratios to LRU
-under the stated conditions. KV-slot savings (4–12 %, 8B) are **KV-slot bytes** from a replay slot conversion, not
-device memory. Read `docs/LIMITATIONS.md` before quoting any number.
+## Dual License and Citation
 
-## License
+* **Code** (`steer/`, `tools/`, `tests/`, `site/`, `reproduce.py`): MIT, see [`LICENSE`](LICENSE).
+* **Data and evidence** (`evidence/`, `examples/`, released traces): CC-BY-4.0, see [`LICENSE-DATA`](LICENSE-DATA).
 
-Code: MIT (`LICENSE`). Data and evidence (`evidence/`, `examples/`, released traces): CC-BY-4.0 (`LICENSE-DATA`).
+If you use STEER, its code or its evidence, please cite it ([`CITATION.cff`](CITATION.cff); GitHub's "Cite this
+repository" button gives the same record):
+
+```bibtex
+@misc{steer2026,
+  title        = {{STEER}: Selector-Tracked Eviction for Efficient Recall},
+  author       = {Jiayu Li and Mingxi Wang and Weibing Wang and Xiaoyang Wu and Xihang Yu},
+  year         = {2026},
+  note         = {MIT 6.5940 (TinyML and Efficient Deep Learning), Project 10},
+  howpublished = {\url{https://github.com/Wuhubing/STEER}}
+}
+```

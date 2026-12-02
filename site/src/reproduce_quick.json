@@ -1,0 +1,1821 @@
+{
+ "schema": "steer-reproduce/1",
+ "mode": "quick",
+ "started_utc": "2026-12-02T20:25:58Z",
+ "seconds": 9.012,
+ "all_pass": true,
+ "verdict": "ALL PASS",
+ "passed": 102,
+ "total": 102,
+ "environment": {
+  "python": "3.11.18",
+  "numpy": "2.4.6",
+  "platform": "macOS-27.0",
+  "machine": "arm64",
+  "steer": "0.1.0.dev0"
+ },
+ "evidence_commit": "e70636c9f8f6e35c1db47428eb003c5bc1ec88e0",
+ "golden_sha256": "26417f5aef857bbedb41577eef6eed929eed9109b44edceea0579c1919acacb5",
+ "labels": {
+  "pool_z": "live pool-z (dev z-signal; frozen preregistered P4 uses allrank)",
+  "window": "128-step window, cold cache; single-doc dev slice — headline numbers below",
+  "bytes": "slot-equivalent conversion in replay — not device memory",
+  "scope": "dev documents only — not held-out"
+ },
+ "sections": {
+  "evidence": {
+   "files": 102,
+   "files_ok": 102,
+   "unlisted": [],
+   "example_slices": 4,
+   "example_slices_ok": 4,
+   "seconds": 0.025,
+   "origin_commit": "e70636c9f8f6e35c1db47428eb003c5bc1ec88e0"
+  },
+  "replay": {
+   "hero": [
+    {
+     "model": "Qwen3-0.6B",
+     "layer": 0,
+     "B": 96,
+     "policy": "LRU",
+     "config": "lru",
+     "misses": 851,
+     "repeat_misses": 598,
+     "compulsory": 253,
+     "repeat_miss_reduction_vs_lru": null,
+     "golden": true,
+     "committed_curve": true
+    },
+    {
+     "model": "Qwen3-0.6B",
+     "layer": 0,
+     "B": 96,
+     "policy": "Selected-only EMA (α 0.7)",
+     "config": "ema_sel:0.7",
+     "misses": 2510,
+     "repeat_misses": 2257,
+     "compulsory": 253,
+     "repeat_miss_reduction_vs_lru": -2.774247491638796,
+     "golden": true,
+     "committed_curve": null
+    },
+    {
+     "model": "Qwen3-0.6B",
+     "layer": 0,
+     "B": 96,
+     "policy": "STEER score EMA (frozen α 0.5)",
+     "config": "ema:0.5",
+     "misses": 743,
+     "repeat_misses": 490,
+     "compulsory": 253,
+     "repeat_miss_reduction_vs_lru": 0.1806020066889632,
+     "golden": true,
+     "committed_curve": true
+    },
+    {
+     "model": "Qwen3-0.6B",
+     "layer": 0,
+     "B": 96,
+     "policy": "Bélády (offline optimum)",
+     "config": "belady",
+     "misses": 509,
+     "repeat_misses": 256,
+     "compulsory": 253,
+     "repeat_miss_reduction_vs_lru": 0.5719063545150501,
+     "golden": true,
+     "committed_curve": true
+    },
+    {
+     "model": "Qwen3-0.6B",
+     "layer": 11,
+     "B": 96,
+     "policy": "LRU",
+     "config": "lru",
+     "misses": 10687,
+     "repeat_misses": 9971,
+     "compulsory": 716,
+     "repeat_miss_reduction_vs_lru": null,
+     "golden": true,
+     "committed_curve": true
+    },
+    {
+     "model": "Qwen3-0.6B",
+     "layer": 11,
+     "B": 96,
+     "policy": "Selected-only EMA (α 0.7)",
+     "config": "ema_sel:0.7",
+     "misses": 13797,
+     "repeat_misses": 13081,
+     "compulsory": 716,
+     "repeat_miss_reduction_vs_lru": -0.3119045231170394,
+     "golden": true,
+     "committed_curve": null
+    },
+    {
+     "model": "Qwen3-0.6B",
+     "layer": 11,
+     "B": 96,
+     "policy": "STEER score EMA (frozen α 0.5)",
+     "config": "ema:0.5",
+     "misses": 9776,
+     "repeat_misses": 9060,
+     "compulsory": 716,
+     "repeat_miss_reduction_vs_lru": 0.09136495837929998,
+     "golden": true,
+     "committed_curve": true
+    },
+    {
+     "model": "Qwen3-0.6B",
+     "layer": 11,
+     "B": 96,
+     "policy": "Bélády (offline optimum)",
+     "config": "belady",
+     "misses": 7097,
+     "repeat_misses": 6381,
+     "compulsory": 716,
+     "repeat_miss_reduction_vs_lru": 0.36004412797111623,
+     "golden": true,
+     "committed_curve": true
+    },
+    {
+     "model": "Qwen3-0.6B",
+     "layer": 23,
+     "B": 96,
+     "policy": "LRU",
+     "config": "lru",
+     "misses": 3159,
+     "repeat_misses": 2771,
+     "compulsory": 388,
+     "repeat_miss_reduction_vs_lru": null,
+     "golden": true,
+     "committed_curve": true
+    },
+    {
+     "model": "Qwen3-0.6B",
+     "layer": 23,
+     "B": 96,
+     "policy": "Selected-only EMA (α 0.7)",
+     "config": "ema_sel:0.7",
+     "misses": 5525,
+     "repeat_misses": 5137,
+     "compulsory": 388,
+     "repeat_miss_reduction_vs_lru": -0.8538433778419343,
+     "golden": true,
+     "committed_curve": null
+    },
+    {
+     "model": "Qwen3-0.6B",
+     "layer": 23,
+     "B": 96,
+     "policy": "STEER score EMA (frozen α 0.5)",
+     "config": "ema:0.5",
+     "misses": 2777,
+     "repeat_misses": 2389,
+     "compulsory": 388,
+     "repeat_miss_reduction_vs_lru": 0.1378563695416817,
+     "golden": true,
+     "committed_curve": true
+    },
+    {
+     "model": "Qwen3-0.6B",
+     "layer": 23,
+     "B": 96,
+     "policy": "Bélády (offline optimum)",
+     "config": "belady",
+     "misses": 1974,
+     "repeat_misses": 1586,
+     "compulsory": 388,
+     "repeat_miss_reduction_vs_lru": 0.42764345001804405,
+     "golden": true,
+     "committed_curve": true
+    },
+    {
+     "model": "Qwen3-0.6B",
+     "layer": 0,
+     "B": 128,
+     "policy": "LRU",
+     "config": "lru",
+     "misses": 379,
+     "repeat_misses": 126,
+     "compulsory": 253,
+     "repeat_miss_reduction_vs_lru": null,
+     "golden": true,
+     "committed_curve": true
+    },
+    {
+     "model": "Qwen3-0.6B",
+     "layer": 0,
+     "B": 128,
+     "policy": "Selected-only EMA (α 0.7)",
+     "config": "ema_sel:0.7",
+     "misses": 1346,
+     "repeat_misses": 1093,
+     "compulsory": 253,
+     "repeat_miss_reduction_vs_lru": -7.674603174603175,
+     "golden": true,
+     "committed_curve": null
+    },
+    {
+     "model": "Qwen3-0.6B",
+     "layer": 0,
+     "B": 128,
+     "policy": "STEER score EMA (frozen α 0.7)",
+     "config": "ema:0.7",
+     "misses": 358,
+     "repeat_misses": 105,
+     "compulsory": 253,
+     "repeat_miss_reduction_vs_lru": 0.16666666666666666,
+     "golden": true,
+     "committed_curve": true
+    },
+    {
+     "model": "Qwen3-0.6B",
+     "layer": 0,
+     "B": 128,
+     "policy": "Bélády (offline optimum)",
+     "config": "belady",
+     "misses": 277,
+     "repeat_misses": 24,
+     "compulsory": 253,
+     "repeat_miss_reduction_vs_lru": 0.8095238095238095,
+     "golden": true,
+     "committed_curve": true
+    },
+    {
+     "model": "Qwen3-0.6B",
+     "layer": 11,
+     "B": 128,
+     "policy": "LRU",
+     "config": "lru",
+     "misses": 7082,
+     "repeat_misses": 6366,
+     "compulsory": 716,
+     "repeat_miss_reduction_vs_lru": null,
+     "golden": true,
+     "committed_curve": true
+    },
+    {
+     "model": "Qwen3-0.6B",
+     "layer": 11,
+     "B": 128,
+     "policy": "Selected-only EMA (α 0.7)",
+     "config": "ema_sel:0.7",
+     "misses": 11749,
+     "repeat_misses": 11033,
+     "compulsory": 716,
+     "repeat_miss_reduction_vs_lru": -0.7331134150172793,
+     "golden": true,
+     "committed_curve": null
+    },
+    {
+     "model": "Qwen3-0.6B",
+     "layer": 11,
+     "B": 128,
+     "policy": "STEER score EMA (frozen α 0.7)",
+     "config": "ema:0.7",
+     "misses": 6358,
+     "repeat_misses": 5642,
+     "compulsory": 716,
+     "repeat_miss_reduction_vs_lru": 0.1137291863022306,
+     "golden": true,
+     "committed_curve": true
+    },
+    {
+     "model": "Qwen3-0.6B",
+     "layer": 11,
+     "B": 128,
+     "policy": "Bélády (offline optimum)",
+     "config": "belady",
+     "misses": 4272,
+     "repeat_misses": 3556,
+     "compulsory": 716,
+     "repeat_miss_reduction_vs_lru": 0.4414074772227458,
+     "golden": true,
+     "committed_curve": true
+    },
+    {
+     "model": "Qwen3-0.6B",
+     "layer": 23,
+     "B": 128,
+     "policy": "LRU",
+     "config": "lru",
+     "misses": 1706,
+     "repeat_misses": 1318,
+     "compulsory": 388,
+     "repeat_miss_reduction_vs_lru": null,
+     "golden": true,
+     "committed_curve": true
+    },
+    {
+     "model": "Qwen3-0.6B",
+     "layer": 23,
+     "B": 128,
+     "policy": "Selected-only EMA (α 0.7)",
+     "config": "ema_sel:0.7",
+     "misses": 3881,
+     "repeat_misses": 3493,
+     "compulsory": 388,
+     "repeat_miss_reduction_vs_lru": -1.650227617602428,
+     "golden": true,
+     "committed_curve": null
+    },
+    {
+     "model": "Qwen3-0.6B",
+     "layer": 23,
+     "B": 128,
+     "policy": "STEER score EMA (frozen α 0.7)",
+     "config": "ema:0.7",
+     "misses": 1476,
+     "repeat_misses": 1088,
+     "compulsory": 388,
+     "repeat_miss_reduction_vs_lru": 0.17450682852807284,
+     "golden": true,
+     "committed_curve": true
+    },
+    {
+     "model": "Qwen3-0.6B",
+     "layer": 23,
+     "B": 128,
+     "policy": "Bélády (offline optimum)",
+     "config": "belady",
+     "misses": 1009,
+     "repeat_misses": 621,
+     "compulsory": 388,
+     "repeat_miss_reduction_vs_lru": 0.5288315629742033,
+     "golden": true,
+     "committed_curve": true
+    },
+    {
+     "model": "Qwen3-8B",
+     "layer": 0,
+     "B": 96,
+     "policy": "LRU",
+     "config": "lru",
+     "misses": 1418,
+     "repeat_misses": 1080,
+     "compulsory": 338,
+     "repeat_miss_reduction_vs_lru": null,
+     "golden": true,
+     "committed_curve": true
+    },
+    {
+     "model": "Qwen3-8B",
+     "layer": 0,
+     "B": 96,
+     "policy": "Selected-only EMA (α 0.9)",
+     "config": "ema_sel:0.9",
+     "misses": 5405,
+     "repeat_misses": 5067,
+     "compulsory": 338,
+     "repeat_miss_reduction_vs_lru": -3.691666666666667,
+     "golden": true,
+     "committed_curve": null
+    },
+    {
+     "model": "Qwen3-8B",
+     "layer": 0,
+     "B": 96,
+     "policy": "STEER score EMA (frozen α 0.6)",
+     "config": "ema:0.6",
+     "misses": 1276,
+     "repeat_misses": 938,
+     "compulsory": 338,
+     "repeat_miss_reduction_vs_lru": 0.13148148148148148,
+     "golden": true,
+     "committed_curve": null
+    },
+    {
+     "model": "Qwen3-8B",
+     "layer": 0,
+     "B": 96,
+     "policy": "Bélády (offline optimum)",
+     "config": "belady",
+     "misses": 945,
+     "repeat_misses": 607,
+     "compulsory": 338,
+     "repeat_miss_reduction_vs_lru": 0.43796296296296294,
+     "golden": true,
+     "committed_curve": true
+    },
+    {
+     "model": "Qwen3-8B",
+     "layer": 27,
+     "B": 96,
+     "policy": "LRU",
+     "config": "lru",
+     "misses": 2169,
+     "repeat_misses": 1809,
+     "compulsory": 360,
+     "repeat_miss_reduction_vs_lru": null,
+     "golden": true,
+     "committed_curve": true
+    },
+    {
+     "model": "Qwen3-8B",
+     "layer": 27,
+     "B": 96,
+     "policy": "Selected-only EMA (α 0.9)",
+     "config": "ema_sel:0.9",
+     "misses": 4422,
+     "repeat_misses": 4062,
+     "compulsory": 360,
+     "repeat_miss_reduction_vs_lru": -1.2454394693200663,
+     "golden": true,
+     "committed_curve": null
+    },
+    {
+     "model": "Qwen3-8B",
+     "layer": 27,
+     "B": 96,
+     "policy": "STEER score EMA (frozen α 0.6)",
+     "config": "ema:0.6",
+     "misses": 1919,
+     "repeat_misses": 1559,
+     "compulsory": 360,
+     "repeat_miss_reduction_vs_lru": 0.13819789939192925,
+     "golden": true,
+     "committed_curve": null
+    },
+    {
+     "model": "Qwen3-8B",
+     "layer": 27,
+     "B": 96,
+     "policy": "Bélády (offline optimum)",
+     "config": "belady",
+     "misses": 1332,
+     "repeat_misses": 972,
+     "compulsory": 360,
+     "repeat_miss_reduction_vs_lru": 0.4626865671641791,
+     "golden": true,
+     "committed_curve": true
+    },
+    {
+     "model": "Qwen3-8B",
+     "layer": 33,
+     "B": 96,
+     "policy": "LRU",
+     "config": "lru",
+     "misses": 7284,
+     "repeat_misses": 6632,
+     "compulsory": 652,
+     "repeat_miss_reduction_vs_lru": null,
+     "golden": true,
+     "committed_curve": true
+    },
+    {
+     "model": "Qwen3-8B",
+     "layer": 33,
+     "B": 96,
+     "policy": "Selected-only EMA (α 0.9)",
+     "config": "ema_sel:0.9",
+     "misses": 10624,
+     "repeat_misses": 9972,
+     "compulsory": 652,
+     "repeat_miss_reduction_vs_lru": -0.5036188178528347,
+     "golden": true,
+     "committed_curve": null
+    },
+    {
+     "model": "Qwen3-8B",
+     "layer": 33,
+     "B": 96,
+     "policy": "STEER score EMA (frozen α 0.6)",
+     "config": "ema:0.6",
+     "misses": 6611,
+     "repeat_misses": 5959,
+     "compulsory": 652,
+     "repeat_miss_reduction_vs_lru": 0.10147768395657418,
+     "golden": true,
+     "committed_curve": null
+    },
+    {
+     "model": "Qwen3-8B",
+     "layer": 33,
+     "B": 96,
+     "policy": "Bélády (offline optimum)",
+     "config": "belady",
+     "misses": 4850,
+     "repeat_misses": 4198,
+     "compulsory": 652,
+     "repeat_miss_reduction_vs_lru": 0.36700844390832327,
+     "golden": true,
+     "committed_curve": true
+    },
+    {
+     "model": "Qwen3-8B",
+     "layer": 0,
+     "B": 128,
+     "policy": "LRU",
+     "config": "lru",
+     "misses": 932,
+     "repeat_misses": 594,
+     "compulsory": 338,
+     "repeat_miss_reduction_vs_lru": null,
+     "golden": true,
+     "committed_curve": true
+    },
+    {
+     "model": "Qwen3-8B",
+     "layer": 0,
+     "B": 128,
+     "policy": "Selected-only EMA (α 0.9)",
+     "config": "ema_sel:0.9",
+     "misses": 3502,
+     "repeat_misses": 3164,
+     "compulsory": 338,
+     "repeat_miss_reduction_vs_lru": -4.326599326599327,
+     "golden": true,
+     "committed_curve": null
+    },
+    {
+     "model": "Qwen3-8B",
+     "layer": 0,
+     "B": 128,
+     "policy": "STEER score EMA (frozen α 0.7)",
+     "config": "ema:0.7",
+     "misses": 802,
+     "repeat_misses": 464,
+     "compulsory": 338,
+     "repeat_miss_reduction_vs_lru": 0.21885521885521886,
+     "golden": true,
+     "committed_curve": true
+    },
+    {
+     "model": "Qwen3-8B",
+     "layer": 0,
+     "B": 128,
+     "policy": "Bélády (offline optimum)",
+     "config": "belady",
+     "misses": 587,
+     "repeat_misses": 249,
+     "compulsory": 338,
+     "repeat_miss_reduction_vs_lru": 0.5808080808080808,
+     "golden": true,
+     "committed_curve": true
+    },
+    {
+     "model": "Qwen3-8B",
+     "layer": 27,
+     "B": 128,
+     "policy": "LRU",
+     "config": "lru",
+     "misses": 1086,
+     "repeat_misses": 726,
+     "compulsory": 360,
+     "repeat_miss_reduction_vs_lru": null,
+     "golden": true,
+     "committed_curve": true
+    },
+    {
+     "model": "Qwen3-8B",
+     "layer": 27,
+     "B": 128,
+     "policy": "Selected-only EMA (α 0.9)",
+     "config": "ema_sel:0.9",
+     "misses": 3007,
+     "repeat_misses": 2647,
+     "compulsory": 360,
+     "repeat_miss_reduction_vs_lru": -2.6460055096418733,
+     "golden": true,
+     "committed_curve": null
+    },
+    {
+     "model": "Qwen3-8B",
+     "layer": 27,
+     "B": 128,
+     "policy": "STEER score EMA (frozen α 0.7)",
+     "config": "ema:0.7",
+     "misses": 969,
+     "repeat_misses": 609,
+     "compulsory": 360,
+     "repeat_miss_reduction_vs_lru": 0.16115702479338842,
+     "golden": true,
+     "committed_curve": true
+    },
+    {
+     "model": "Qwen3-8B",
+     "layer": 27,
+     "B": 128,
+     "policy": "Bélády (offline optimum)",
+     "config": "belady",
+     "misses": 642,
+     "repeat_misses": 282,
+     "compulsory": 360,
+     "repeat_miss_reduction_vs_lru": 0.6115702479338843,
+     "golden": true,
+     "committed_curve": true
+    },
+    {
+     "model": "Qwen3-8B",
+     "layer": 33,
+     "B": 128,
+     "policy": "LRU",
+     "config": "lru",
+     "misses": 4933,
+     "repeat_misses": 4281,
+     "compulsory": 652,
+     "repeat_miss_reduction_vs_lru": null,
+     "golden": true,
+     "committed_curve": true
+    },
+    {
+     "model": "Qwen3-8B",
+     "layer": 33,
+     "B": 128,
+     "policy": "Selected-only EMA (α 0.9)",
+     "config": "ema_sel:0.9",
+     "misses": 8786,
+     "repeat_misses": 8134,
+     "compulsory": 652,
+     "repeat_miss_reduction_vs_lru": -0.9000233590282645,
+     "golden": true,
+     "committed_curve": null
+    },
+    {
+     "model": "Qwen3-8B",
+     "layer": 33,
+     "B": 128,
+     "policy": "STEER score EMA (frozen α 0.7)",
+     "config": "ema:0.7",
+     "misses": 4335,
+     "repeat_misses": 3683,
+     "compulsory": 652,
+     "repeat_miss_reduction_vs_lru": 0.1396869890212567,
+     "golden": true,
+     "committed_curve": true
+    },
+    {
+     "model": "Qwen3-8B",
+     "layer": 33,
+     "B": 128,
+     "policy": "Bélády (offline optimum)",
+     "config": "belady",
+     "misses": 3008,
+     "repeat_misses": 2356,
+     "compulsory": 652,
+     "repeat_miss_reduction_vs_lru": 0.44966129409016586,
+     "golden": true,
+     "committed_curve": true
+    }
+   ],
+   "window": [
+    {
+     "model": "Qwen3-0.6B",
+     "B": 96,
+     "config": "lru",
+     "label": "Uniform LRU (reference)",
+     "kind": "uniform",
+     "misses": 19094,
+     "repeat_misses": 12085,
+     "repeat_miss_reduction_vs_uniform_lru": null,
+     "golden": true
+    },
+    {
+     "model": "Qwen3-0.6B",
+     "B": 96,
+     "config": "ema:0.5",
+     "label": "Uniform STEER (score EMA, frozen α 0.5)",
+     "kind": "uniform",
+     "misses": 17357,
+     "repeat_misses": 10348,
+     "repeat_miss_reduction_vs_uniform_lru": 0.1437318990484071,
+     "golden": true
+    },
+    {
+     "model": "Qwen3-0.6B",
+     "B": 96,
+     "config": "pool_ema:z:0.5",
+     "label": "live pool-z (dev z-signal; frozen preregistered P4 uses allrank), β 0.5",
+     "kind": "pool",
+     "misses": 17058,
+     "repeat_misses": 10049,
+     "repeat_miss_reduction_vs_uniform_lru": 0.16847331402565163,
+     "golden": true
+    },
+    {
+     "model": "Qwen3-0.6B",
+     "B": 96,
+     "config": "pool_belady",
+     "label": "Global Bélády (pool, offline optimum)",
+     "kind": "pool",
+     "misses": 10959,
+     "repeat_misses": 3950,
+     "repeat_miss_reduction_vs_uniform_lru": 0.6731485312370707,
+     "golden": true
+    },
+    {
+     "model": "Qwen3-0.6B",
+     "B": 96,
+     "config": "pool_ema:allrank:0.5",
+     "label": "frozen P4 (allrank), golden only, not replayed",
+     "kind": "golden_only",
+     "misses": 16783,
+     "repeat_misses": 9774,
+     "repeat_miss_reduction_vs_uniform_lru": 0.19122879602813406,
+     "golden": null
+    },
+    {
+     "model": "Qwen3-8B",
+     "B": 96,
+     "config": "lru",
+     "label": "Uniform LRU (reference)",
+     "kind": "uniform",
+     "misses": 9134,
+     "repeat_misses": 3832,
+     "repeat_miss_reduction_vs_uniform_lru": null,
+     "golden": true
+    },
+    {
+     "model": "Qwen3-8B",
+     "B": 96,
+     "config": "ema:0.6",
+     "label": "Uniform STEER (score EMA, frozen α 0.6)",
+     "kind": "uniform",
+     "misses": 8466,
+     "repeat_misses": 3164,
+     "repeat_miss_reduction_vs_uniform_lru": 0.174321503131524,
+     "golden": true
+    },
+    {
+     "model": "Qwen3-8B",
+     "B": 96,
+     "config": "pool_ema:z:2.0",
+     "label": "live pool-z (dev z-signal; frozen preregistered P4 uses allrank), β 2.0",
+     "kind": "pool",
+     "misses": 8041,
+     "repeat_misses": 2739,
+     "repeat_miss_reduction_vs_uniform_lru": 0.2852296450939457,
+     "golden": true
+    },
+    {
+     "model": "Qwen3-8B",
+     "B": 96,
+     "config": "pool_belady",
+     "label": "Global Bélády (pool, offline optimum)",
+     "kind": "pool",
+     "misses": 5975,
+     "repeat_misses": 673,
+     "repeat_miss_reduction_vs_uniform_lru": 0.8243736951983298,
+     "golden": true
+    },
+    {
+     "model": "Qwen3-8B",
+     "B": 96,
+     "config": "pool_ema:allrank:2.0",
+     "label": "frozen P4 (allrank), golden only, not replayed",
+     "kind": "golden_only",
+     "misses": 8045,
+     "repeat_misses": 2743,
+     "repeat_miss_reduction_vs_uniform_lru": 0.2841858037578288,
+     "golden": null
+    }
+   ],
+   "labels": {
+    "pool_z": "live pool-z (dev z-signal; frozen preregistered P4 uses allrank)",
+    "window": "128-step window, cold cache; single-doc dev slice — headline numbers below",
+    "scope": "dev documents only — not held-out"
+   },
+   "seconds": 5.539
+  },
+  "tables": {
+   "files": [
+    {
+     "path": "evidence/heldout/final_tests.csv",
+     "identical": true,
+     "lines": 71
+    },
+    {
+     "path": "evidence/dev/main_table_B96.csv",
+     "identical": true,
+     "lines": 37
+    },
+    {
+     "path": "evidence/dev/lodo_choices_B96.csv",
+     "identical": true,
+     "lines": 141
+    },
+    {
+     "path": "evidence/dev/main_table_B128.csv",
+     "identical": true,
+     "lines": 37
+    },
+    {
+     "path": "evidence/dev/lodo_choices_B128.csv",
+     "identical": true,
+     "lines": 141
+    },
+    {
+     "path": "evidence/dev/ablation.csv",
+     "identical": true,
+     "lines": 33
+    }
+   ],
+   "seconds": 3.446,
+   "heldout_B96": {
+    "sets": [
+     "Held-out v1 (0.6B, 21 docs; L4, 2026-11-23)",
+     "Held-out 8B (21 docs)",
+     "Held-out v3, 0.6B (21 docs, 2026-11-26)",
+     "Held-out v3, 8B (21 docs, 2026-11-26)"
+    ],
+    "steer_repeat_drop": [
+     0.10909375798583668,
+     0.11632619566339564
+    ],
+    "steer_G": [
+     0.2723857525969386,
+     0.28136174899075755
+    ],
+    "steer_every_doc_better": true,
+    "alloc_steer_repeat_drop": [
+     0.16486322392687358,
+     0.21418523539819825
+    ],
+    "pool_p4_v3_repeat_drop": [
+     0.16259062209775307,
+     0.20458707530364534
+    ],
+    "pool_p4_v3_delta_G_vs_ema": [
+     0.1194615310771594,
+     0.23327865910201306
+    ],
+    "belady_repeat_drop": [
+     0.4005119832653935,
+     0.4134399792461371
+    ]
+   },
+   "dev_B96": {
+    "models": [
+     "Qwen3-0.6B",
+     "Qwen3-8B"
+    ],
+    "docs": [
+     14,
+     14
+    ],
+    "steer_repeat_drop": [
+     0.11571493592712064,
+     0.10921269927120635
+    ],
+    "selected_only_repeat_drop": [
+     -0.6760658072052365,
+     -0.8560628734554725
+    ]
+   }
+  },
+  "systems": {
+   "kv_slot_bytes": {
+    "B96": {
+     "lru_slots_per_seq": 3456,
+     "bytes_per_slot": 65536,
+     "lru_mib_per_seq": 216.0,
+     "policies": [
+      {
+       "policy": "STEER",
+       "slots_per_seq": 3312,
+       "misses": 1503269,
+       "meets": true,
+       "delta_mib": -9.0,
+       "delta_frac": -0.041666666666666664
+      },
+      {
+       "policy": "Alloc+STEER",
+       "slots_per_seq": 3240,
+       "misses": 1464854,
+       "meets": true,
+       "delta_mib": -13.5,
+       "delta_frac": -0.0625
+      }
+     ],
+     "ok": true
+    },
+    "B128": {
+     "lru_slots_per_seq": 4608,
+     "bytes_per_slot": 65536,
+     "lru_mib_per_seq": 288.0,
+     "policies": [
+      {
+       "policy": "STEER",
+       "slots_per_seq": 4356,
+       "misses": 861097,
+       "meets": true,
+       "delta_mib": -15.75,
+       "delta_frac": -0.0546875
+      },
+      {
+       "policy": "Alloc+STEER",
+       "slots_per_seq": 4064,
+       "misses": 847567,
+       "meets": true,
+       "delta_mib": -34.0,
+       "delta_frac": -0.11805555555555555
+      }
+     ],
+     "ok": true
+    }
+   },
+   "label": "slot-equivalent conversion in replay — not device memory",
+   "gpu_token_identical": [
+    607,
+    607
+   ],
+   "gpu_equals_simulator": [
+    64,
+    64
+   ],
+   "seconds": 0.0
+  }
+ },
+ "checks": [
+  {
+   "section": "evidence",
+   "id": "evidence_sha256",
+   "status": "PASS",
+   "label": "evidence/ files match evidence/MANIFEST.json (stored + content sha256)",
+   "expected": 102,
+   "observed": 102
+  },
+  {
+   "section": "evidence",
+   "id": "evidence_no_unlisted",
+   "status": "PASS",
+   "label": "no unlisted file in evidence/",
+   "expected": [],
+   "observed": []
+  },
+  {
+   "section": "evidence",
+   "id": "examples_sha256",
+   "status": "PASS",
+   "label": "examples/*.npz match examples/MANIFEST.json and golden.json",
+   "expected": 4,
+   "observed": 4
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_06b_hero_L0_lru_B96_committed",
+   "status": "PASS",
+   "label": "Qwen3-0.6B L0 lru B96 == committed curve row",
+   "expected": 851,
+   "observed": 851
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_06b_hero_L0_lru_B96_golden",
+   "status": "PASS",
+   "label": "Qwen3-0.6B L0 lru B96 == golden (misses + eviction / per-step sha256)",
+   "expected": 851,
+   "observed": 851
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_06b_hero_L0_ema_sel:0.7_B96_golden",
+   "status": "PASS",
+   "label": "Qwen3-0.6B L0 ema_sel:0.7 B96 == golden (misses + eviction / per-step sha256)",
+   "expected": 2510,
+   "observed": 2510
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_06b_hero_L0_ema:0.5_B96_committed",
+   "status": "PASS",
+   "label": "Qwen3-0.6B L0 ema:0.5 B96 == committed curve row",
+   "expected": 743,
+   "observed": 743
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_06b_hero_L0_ema:0.5_B96_golden",
+   "status": "PASS",
+   "label": "Qwen3-0.6B L0 ema:0.5 B96 == golden (misses + eviction / per-step sha256)",
+   "expected": 743,
+   "observed": 743
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_06b_hero_L0_belady_B96_committed",
+   "status": "PASS",
+   "label": "Qwen3-0.6B L0 belady B96 == committed curve row",
+   "expected": 509,
+   "observed": 509
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_06b_hero_L0_belady_B96_golden",
+   "status": "PASS",
+   "label": "Qwen3-0.6B L0 belady B96 == golden (misses + eviction / per-step sha256)",
+   "expected": 509,
+   "observed": 509
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_06b_hero_L11_lru_B96_committed",
+   "status": "PASS",
+   "label": "Qwen3-0.6B L11 lru B96 == committed curve row",
+   "expected": 10687,
+   "observed": 10687
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_06b_hero_L11_lru_B96_golden",
+   "status": "PASS",
+   "label": "Qwen3-0.6B L11 lru B96 == golden (misses + eviction / per-step sha256)",
+   "expected": 10687,
+   "observed": 10687
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_06b_hero_L11_ema_sel:0.7_B96_golden",
+   "status": "PASS",
+   "label": "Qwen3-0.6B L11 ema_sel:0.7 B96 == golden (misses + eviction / per-step sha256)",
+   "expected": 13797,
+   "observed": 13797
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_06b_hero_L11_ema:0.5_B96_committed",
+   "status": "PASS",
+   "label": "Qwen3-0.6B L11 ema:0.5 B96 == committed curve row",
+   "expected": 9776,
+   "observed": 9776
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_06b_hero_L11_ema:0.5_B96_golden",
+   "status": "PASS",
+   "label": "Qwen3-0.6B L11 ema:0.5 B96 == golden (misses + eviction / per-step sha256)",
+   "expected": 9776,
+   "observed": 9776
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_06b_hero_L11_belady_B96_committed",
+   "status": "PASS",
+   "label": "Qwen3-0.6B L11 belady B96 == committed curve row",
+   "expected": 7097,
+   "observed": 7097
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_06b_hero_L11_belady_B96_golden",
+   "status": "PASS",
+   "label": "Qwen3-0.6B L11 belady B96 == golden (misses + eviction / per-step sha256)",
+   "expected": 7097,
+   "observed": 7097
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_06b_hero_L23_lru_B96_committed",
+   "status": "PASS",
+   "label": "Qwen3-0.6B L23 lru B96 == committed curve row",
+   "expected": 3159,
+   "observed": 3159
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_06b_hero_L23_lru_B96_golden",
+   "status": "PASS",
+   "label": "Qwen3-0.6B L23 lru B96 == golden (misses + eviction / per-step sha256)",
+   "expected": 3159,
+   "observed": 3159
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_06b_hero_L23_ema_sel:0.7_B96_golden",
+   "status": "PASS",
+   "label": "Qwen3-0.6B L23 ema_sel:0.7 B96 == golden (misses + eviction / per-step sha256)",
+   "expected": 5525,
+   "observed": 5525
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_06b_hero_L23_ema:0.5_B96_committed",
+   "status": "PASS",
+   "label": "Qwen3-0.6B L23 ema:0.5 B96 == committed curve row",
+   "expected": 2777,
+   "observed": 2777
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_06b_hero_L23_ema:0.5_B96_golden",
+   "status": "PASS",
+   "label": "Qwen3-0.6B L23 ema:0.5 B96 == golden (misses + eviction / per-step sha256)",
+   "expected": 2777,
+   "observed": 2777
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_06b_hero_L23_belady_B96_committed",
+   "status": "PASS",
+   "label": "Qwen3-0.6B L23 belady B96 == committed curve row",
+   "expected": 1974,
+   "observed": 1974
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_06b_hero_L23_belady_B96_golden",
+   "status": "PASS",
+   "label": "Qwen3-0.6B L23 belady B96 == golden (misses + eviction / per-step sha256)",
+   "expected": 1974,
+   "observed": 1974
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_06b_hero_L0_lru_B128_committed",
+   "status": "PASS",
+   "label": "Qwen3-0.6B L0 lru B128 == committed curve row",
+   "expected": 379,
+   "observed": 379
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_06b_hero_L0_lru_B128_golden",
+   "status": "PASS",
+   "label": "Qwen3-0.6B L0 lru B128 == golden (misses + eviction / per-step sha256)",
+   "expected": 379,
+   "observed": 379
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_06b_hero_L0_ema_sel:0.7_B128_golden",
+   "status": "PASS",
+   "label": "Qwen3-0.6B L0 ema_sel:0.7 B128 == golden (misses + eviction / per-step sha256)",
+   "expected": 1346,
+   "observed": 1346
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_06b_hero_L0_ema:0.7_B128_committed",
+   "status": "PASS",
+   "label": "Qwen3-0.6B L0 ema:0.7 B128 == committed curve row",
+   "expected": 358,
+   "observed": 358
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_06b_hero_L0_ema:0.7_B128_golden",
+   "status": "PASS",
+   "label": "Qwen3-0.6B L0 ema:0.7 B128 == golden (misses + eviction / per-step sha256)",
+   "expected": 358,
+   "observed": 358
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_06b_hero_L0_belady_B128_committed",
+   "status": "PASS",
+   "label": "Qwen3-0.6B L0 belady B128 == committed curve row",
+   "expected": 277,
+   "observed": 277
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_06b_hero_L0_belady_B128_golden",
+   "status": "PASS",
+   "label": "Qwen3-0.6B L0 belady B128 == golden (misses + eviction / per-step sha256)",
+   "expected": 277,
+   "observed": 277
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_06b_hero_L11_lru_B128_committed",
+   "status": "PASS",
+   "label": "Qwen3-0.6B L11 lru B128 == committed curve row",
+   "expected": 7082,
+   "observed": 7082
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_06b_hero_L11_lru_B128_golden",
+   "status": "PASS",
+   "label": "Qwen3-0.6B L11 lru B128 == golden (misses + eviction / per-step sha256)",
+   "expected": 7082,
+   "observed": 7082
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_06b_hero_L11_ema_sel:0.7_B128_golden",
+   "status": "PASS",
+   "label": "Qwen3-0.6B L11 ema_sel:0.7 B128 == golden (misses + eviction / per-step sha256)",
+   "expected": 11749,
+   "observed": 11749
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_06b_hero_L11_ema:0.7_B128_committed",
+   "status": "PASS",
+   "label": "Qwen3-0.6B L11 ema:0.7 B128 == committed curve row",
+   "expected": 6358,
+   "observed": 6358
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_06b_hero_L11_ema:0.7_B128_golden",
+   "status": "PASS",
+   "label": "Qwen3-0.6B L11 ema:0.7 B128 == golden (misses + eviction / per-step sha256)",
+   "expected": 6358,
+   "observed": 6358
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_06b_hero_L11_belady_B128_committed",
+   "status": "PASS",
+   "label": "Qwen3-0.6B L11 belady B128 == committed curve row",
+   "expected": 4272,
+   "observed": 4272
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_06b_hero_L11_belady_B128_golden",
+   "status": "PASS",
+   "label": "Qwen3-0.6B L11 belady B128 == golden (misses + eviction / per-step sha256)",
+   "expected": 4272,
+   "observed": 4272
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_06b_hero_L23_lru_B128_committed",
+   "status": "PASS",
+   "label": "Qwen3-0.6B L23 lru B128 == committed curve row",
+   "expected": 1706,
+   "observed": 1706
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_06b_hero_L23_lru_B128_golden",
+   "status": "PASS",
+   "label": "Qwen3-0.6B L23 lru B128 == golden (misses + eviction / per-step sha256)",
+   "expected": 1706,
+   "observed": 1706
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_06b_hero_L23_ema_sel:0.7_B128_golden",
+   "status": "PASS",
+   "label": "Qwen3-0.6B L23 ema_sel:0.7 B128 == golden (misses + eviction / per-step sha256)",
+   "expected": 3881,
+   "observed": 3881
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_06b_hero_L23_ema:0.7_B128_committed",
+   "status": "PASS",
+   "label": "Qwen3-0.6B L23 ema:0.7 B128 == committed curve row",
+   "expected": 1476,
+   "observed": 1476
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_06b_hero_L23_ema:0.7_B128_golden",
+   "status": "PASS",
+   "label": "Qwen3-0.6B L23 ema:0.7 B128 == golden (misses + eviction / per-step sha256)",
+   "expected": 1476,
+   "observed": 1476
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_06b_hero_L23_belady_B128_committed",
+   "status": "PASS",
+   "label": "Qwen3-0.6B L23 belady B128 == committed curve row",
+   "expected": 1009,
+   "observed": 1009
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_06b_hero_L23_belady_B128_golden",
+   "status": "PASS",
+   "label": "Qwen3-0.6B L23 belady B128 == golden (misses + eviction / per-step sha256)",
+   "expected": 1009,
+   "observed": 1009
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_06b_win128_lru_B96_golden",
+   "status": "PASS",
+   "label": "Qwen3-0.6B win128 lru B96 == golden",
+   "expected": 19094,
+   "observed": 19094
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_06b_win128_ema:0.5_B96_golden",
+   "status": "PASS",
+   "label": "Qwen3-0.6B win128 ema:0.5 B96 == golden",
+   "expected": 17357,
+   "observed": 17357
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_06b_win128_pool_ema:z:0.5_B96_golden",
+   "status": "PASS",
+   "label": "Qwen3-0.6B win128 pool_ema:z:0.5 B96 == golden",
+   "expected": 17058,
+   "observed": 17058
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_06b_win128_pool_belady_B96_golden",
+   "status": "PASS",
+   "label": "Qwen3-0.6B win128 pool_belady B96 == golden",
+   "expected": 10959,
+   "observed": 10959
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_8b_hero_L0_lru_B96_committed",
+   "status": "PASS",
+   "label": "Qwen3-8B L0 lru B96 == committed curve row",
+   "expected": 1418,
+   "observed": 1418
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_8b_hero_L0_lru_B96_golden",
+   "status": "PASS",
+   "label": "Qwen3-8B L0 lru B96 == golden (misses + eviction / per-step sha256)",
+   "expected": 1418,
+   "observed": 1418
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_8b_hero_L0_ema_sel:0.9_B96_golden",
+   "status": "PASS",
+   "label": "Qwen3-8B L0 ema_sel:0.9 B96 == golden (misses + eviction / per-step sha256)",
+   "expected": 5405,
+   "observed": 5405
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_8b_hero_L0_ema:0.6_B96_golden",
+   "status": "PASS",
+   "label": "Qwen3-8B L0 ema:0.6 B96 == golden (misses + eviction / per-step sha256)",
+   "expected": 1276,
+   "observed": 1276
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_8b_hero_L0_belady_B96_committed",
+   "status": "PASS",
+   "label": "Qwen3-8B L0 belady B96 == committed curve row",
+   "expected": 945,
+   "observed": 945
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_8b_hero_L0_belady_B96_golden",
+   "status": "PASS",
+   "label": "Qwen3-8B L0 belady B96 == golden (misses + eviction / per-step sha256)",
+   "expected": 945,
+   "observed": 945
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_8b_hero_L27_lru_B96_committed",
+   "status": "PASS",
+   "label": "Qwen3-8B L27 lru B96 == committed curve row",
+   "expected": 2169,
+   "observed": 2169
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_8b_hero_L27_lru_B96_golden",
+   "status": "PASS",
+   "label": "Qwen3-8B L27 lru B96 == golden (misses + eviction / per-step sha256)",
+   "expected": 2169,
+   "observed": 2169
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_8b_hero_L27_ema_sel:0.9_B96_golden",
+   "status": "PASS",
+   "label": "Qwen3-8B L27 ema_sel:0.9 B96 == golden (misses + eviction / per-step sha256)",
+   "expected": 4422,
+   "observed": 4422
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_8b_hero_L27_ema:0.6_B96_golden",
+   "status": "PASS",
+   "label": "Qwen3-8B L27 ema:0.6 B96 == golden (misses + eviction / per-step sha256)",
+   "expected": 1919,
+   "observed": 1919
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_8b_hero_L27_belady_B96_committed",
+   "status": "PASS",
+   "label": "Qwen3-8B L27 belady B96 == committed curve row",
+   "expected": 1332,
+   "observed": 1332
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_8b_hero_L27_belady_B96_golden",
+   "status": "PASS",
+   "label": "Qwen3-8B L27 belady B96 == golden (misses + eviction / per-step sha256)",
+   "expected": 1332,
+   "observed": 1332
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_8b_hero_L33_lru_B96_committed",
+   "status": "PASS",
+   "label": "Qwen3-8B L33 lru B96 == committed curve row",
+   "expected": 7284,
+   "observed": 7284
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_8b_hero_L33_lru_B96_golden",
+   "status": "PASS",
+   "label": "Qwen3-8B L33 lru B96 == golden (misses + eviction / per-step sha256)",
+   "expected": 7284,
+   "observed": 7284
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_8b_hero_L33_ema_sel:0.9_B96_golden",
+   "status": "PASS",
+   "label": "Qwen3-8B L33 ema_sel:0.9 B96 == golden (misses + eviction / per-step sha256)",
+   "expected": 10624,
+   "observed": 10624
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_8b_hero_L33_ema:0.6_B96_golden",
+   "status": "PASS",
+   "label": "Qwen3-8B L33 ema:0.6 B96 == golden (misses + eviction / per-step sha256)",
+   "expected": 6611,
+   "observed": 6611
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_8b_hero_L33_belady_B96_committed",
+   "status": "PASS",
+   "label": "Qwen3-8B L33 belady B96 == committed curve row",
+   "expected": 4850,
+   "observed": 4850
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_8b_hero_L33_belady_B96_golden",
+   "status": "PASS",
+   "label": "Qwen3-8B L33 belady B96 == golden (misses + eviction / per-step sha256)",
+   "expected": 4850,
+   "observed": 4850
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_8b_hero_L0_lru_B128_committed",
+   "status": "PASS",
+   "label": "Qwen3-8B L0 lru B128 == committed curve row",
+   "expected": 932,
+   "observed": 932
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_8b_hero_L0_lru_B128_golden",
+   "status": "PASS",
+   "label": "Qwen3-8B L0 lru B128 == golden (misses + eviction / per-step sha256)",
+   "expected": 932,
+   "observed": 932
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_8b_hero_L0_ema_sel:0.9_B128_golden",
+   "status": "PASS",
+   "label": "Qwen3-8B L0 ema_sel:0.9 B128 == golden (misses + eviction / per-step sha256)",
+   "expected": 3502,
+   "observed": 3502
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_8b_hero_L0_ema:0.7_B128_committed",
+   "status": "PASS",
+   "label": "Qwen3-8B L0 ema:0.7 B128 == committed curve row",
+   "expected": 802,
+   "observed": 802
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_8b_hero_L0_ema:0.7_B128_golden",
+   "status": "PASS",
+   "label": "Qwen3-8B L0 ema:0.7 B128 == golden (misses + eviction / per-step sha256)",
+   "expected": 802,
+   "observed": 802
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_8b_hero_L0_belady_B128_committed",
+   "status": "PASS",
+   "label": "Qwen3-8B L0 belady B128 == committed curve row",
+   "expected": 587,
+   "observed": 587
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_8b_hero_L0_belady_B128_golden",
+   "status": "PASS",
+   "label": "Qwen3-8B L0 belady B128 == golden (misses + eviction / per-step sha256)",
+   "expected": 587,
+   "observed": 587
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_8b_hero_L27_lru_B128_committed",
+   "status": "PASS",
+   "label": "Qwen3-8B L27 lru B128 == committed curve row",
+   "expected": 1086,
+   "observed": 1086
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_8b_hero_L27_lru_B128_golden",
+   "status": "PASS",
+   "label": "Qwen3-8B L27 lru B128 == golden (misses + eviction / per-step sha256)",
+   "expected": 1086,
+   "observed": 1086
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_8b_hero_L27_ema_sel:0.9_B128_golden",
+   "status": "PASS",
+   "label": "Qwen3-8B L27 ema_sel:0.9 B128 == golden (misses + eviction / per-step sha256)",
+   "expected": 3007,
+   "observed": 3007
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_8b_hero_L27_ema:0.7_B128_committed",
+   "status": "PASS",
+   "label": "Qwen3-8B L27 ema:0.7 B128 == committed curve row",
+   "expected": 969,
+   "observed": 969
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_8b_hero_L27_ema:0.7_B128_golden",
+   "status": "PASS",
+   "label": "Qwen3-8B L27 ema:0.7 B128 == golden (misses + eviction / per-step sha256)",
+   "expected": 969,
+   "observed": 969
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_8b_hero_L27_belady_B128_committed",
+   "status": "PASS",
+   "label": "Qwen3-8B L27 belady B128 == committed curve row",
+   "expected": 642,
+   "observed": 642
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_8b_hero_L27_belady_B128_golden",
+   "status": "PASS",
+   "label": "Qwen3-8B L27 belady B128 == golden (misses + eviction / per-step sha256)",
+   "expected": 642,
+   "observed": 642
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_8b_hero_L33_lru_B128_committed",
+   "status": "PASS",
+   "label": "Qwen3-8B L33 lru B128 == committed curve row",
+   "expected": 4933,
+   "observed": 4933
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_8b_hero_L33_lru_B128_golden",
+   "status": "PASS",
+   "label": "Qwen3-8B L33 lru B128 == golden (misses + eviction / per-step sha256)",
+   "expected": 4933,
+   "observed": 4933
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_8b_hero_L33_ema_sel:0.9_B128_golden",
+   "status": "PASS",
+   "label": "Qwen3-8B L33 ema_sel:0.9 B128 == golden (misses + eviction / per-step sha256)",
+   "expected": 8786,
+   "observed": 8786
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_8b_hero_L33_ema:0.7_B128_committed",
+   "status": "PASS",
+   "label": "Qwen3-8B L33 ema:0.7 B128 == committed curve row",
+   "expected": 4335,
+   "observed": 4335
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_8b_hero_L33_ema:0.7_B128_golden",
+   "status": "PASS",
+   "label": "Qwen3-8B L33 ema:0.7 B128 == golden (misses + eviction / per-step sha256)",
+   "expected": 4335,
+   "observed": 4335
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_8b_hero_L33_belady_B128_committed",
+   "status": "PASS",
+   "label": "Qwen3-8B L33 belady B128 == committed curve row",
+   "expected": 3008,
+   "observed": 3008
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_8b_hero_L33_belady_B128_golden",
+   "status": "PASS",
+   "label": "Qwen3-8B L33 belady B128 == golden (misses + eviction / per-step sha256)",
+   "expected": 3008,
+   "observed": 3008
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_8b_win128_lru_B96_golden",
+   "status": "PASS",
+   "label": "Qwen3-8B win128 lru B96 == golden",
+   "expected": 9134,
+   "observed": 9134
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_8b_win128_ema:0.6_B96_golden",
+   "status": "PASS",
+   "label": "Qwen3-8B win128 ema:0.6 B96 == golden",
+   "expected": 8466,
+   "observed": 8466
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_8b_win128_pool_ema:z:2.0_B96_golden",
+   "status": "PASS",
+   "label": "Qwen3-8B win128 pool_ema:z:2.0 B96 == golden",
+   "expected": 8041,
+   "observed": 8041
+  },
+  {
+   "section": "replay",
+   "id": "qwen3_8b_win128_pool_belady_B96_golden",
+   "status": "PASS",
+   "label": "Qwen3-8B win128 pool_belady B96 == golden",
+   "expected": 5975,
+   "observed": 5975
+  },
+  {
+   "section": "tables",
+   "id": "table_heldout/final_tests.csv",
+   "status": "PASS",
+   "label": "recomputed heldout/final_tests.csv == committed (byte for byte)",
+   "expected": "da79d1e4ec999688ea7ae1f91cb2df2390c85464e64bcf42a049833749220c5a",
+   "observed": "da79d1e4ec999688ea7ae1f91cb2df2390c85464e64bcf42a049833749220c5a"
+  },
+  {
+   "section": "tables",
+   "id": "table_dev/main_table_B96.csv",
+   "status": "PASS",
+   "label": "recomputed dev/main_table_B96.csv == committed (byte for byte)",
+   "expected": "3a943349735072b1526d812b203e129a2d8550701f0ea4e5c1883c967a43d663",
+   "observed": "3a943349735072b1526d812b203e129a2d8550701f0ea4e5c1883c967a43d663"
+  },
+  {
+   "section": "tables",
+   "id": "table_dev/lodo_choices_B96.csv",
+   "status": "PASS",
+   "label": "recomputed dev/lodo_choices_B96.csv == committed (byte for byte)",
+   "expected": "eac1b14e4b20e601d4782372224c2dbb37af471888bc15d84ccccae7b81d20be",
+   "observed": "eac1b14e4b20e601d4782372224c2dbb37af471888bc15d84ccccae7b81d20be"
+  },
+  {
+   "section": "tables",
+   "id": "table_dev/main_table_B128.csv",
+   "status": "PASS",
+   "label": "recomputed dev/main_table_B128.csv == committed (byte for byte)",
+   "expected": "95dd5a31146630c25a5a6f6f73b9f04f1da30e544c86c8abf0b62c2cf8198dbb",
+   "observed": "95dd5a31146630c25a5a6f6f73b9f04f1da30e544c86c8abf0b62c2cf8198dbb"
+  },
+  {
+   "section": "tables",
+   "id": "table_dev/lodo_choices_B128.csv",
+   "status": "PASS",
+   "label": "recomputed dev/lodo_choices_B128.csv == committed (byte for byte)",
+   "expected": "7be639665a4f14d8cbcd481e2e547866b5f5570c8c455d2184d88252044d5cd3",
+   "observed": "7be639665a4f14d8cbcd481e2e547866b5f5570c8c455d2184d88252044d5cd3"
+  },
+  {
+   "section": "tables",
+   "id": "table_dev/ablation.csv",
+   "status": "PASS",
+   "label": "recomputed dev/ablation.csv == committed (byte for byte)",
+   "expected": "149191c3f6d4b22b7bea6239910f8f3de000275a7ece1f84b1a39755701e5369",
+   "observed": "149191c3f6d4b22b7bea6239910f8f3de000275a7ece1f84b1a39755701e5369"
+  },
+  {
+   "section": "systems",
+   "id": "kv_slot_bytes_B96",
+   "status": "PASS",
+   "label": "8B B96 slot counts: misses <= LRU and bytes/seq consistent with evidence/systems/d2/budget.csv",
+   "expected": true,
+   "observed": true
+  },
+  {
+   "section": "systems",
+   "id": "kv_slot_bytes_B128",
+   "status": "PASS",
+   "label": "8B B128 slot counts: misses <= LRU and bytes/seq consistent with evidence/systems/d2/budget.csv",
+   "expected": true,
+   "observed": true
+  },
+  {
+   "section": "systems",
+   "id": "gpu_token_identity",
+   "status": "PASS",
+   "label": "GPU runs token- and selection-identical to the LRU reference",
+   "expected": 607,
+   "observed": 607
+  },
+  {
+   "section": "systems",
+   "id": "gpu_equals_simulator",
+   "status": "PASS",
+   "label": "GPU miss counts == CPU simulator (fixed KV-slot budget runs)",
+   "expected": 64,
+   "observed": 64
+  }
+ ],
+ "transcript": [
+  "STEER reproduce · evidence e70636c · numpy 2.4.6 · python 3.11.18 · mode quick (CPU, offline)",
+  "[0/3] Evidence integrity ........ 102/102 evidence files sha256 OK · 4/4 example slices OK   PASS  (0.0 s)",
+  "[1/3] Live replay on real dev traces (examples/, dev documents only — not held-out)",
+  "      Qwen3-0.6B dev doc 0708332f · hero layers {0, 11, 23} · full 950 steps · B=96 (+ B=128 checked)",
+  "        layer policy                          misses  repeat  repeat-miss vs LRU  golden  committed-curve",
+  "        L0    LRU                                851     598                   —  ✓       ✓ (evidence/pool/c4_dev_rows.csv.gz)",
+  "        L0    Selected-only EMA (α 0.7)         2510    2257             -277.4%  ✓       n/a (not in the committed curve grid)",
+  "        L0    STEER score EMA (frozen α 0.5)     743     490              +18.1%  ✓       ✓ (evidence/pool/c4_dev_rows.csv.gz)",
+  "        L0    Bélády (offline optimum)           509     256              +57.2%  ✓       ✓ (evidence/pool/c4_dev_rows.csv.gz)",
+  "        L11   LRU                              10687    9971                   —  ✓       ✓ (evidence/pool/c4_dev_rows.csv.gz)",
+  "        L11   Selected-only EMA (α 0.7)        13797   13081              -31.2%  ✓       n/a (not in the committed curve grid)",
+  "        L11   STEER score EMA (frozen α 0.5)    9776    9060               +9.1%  ✓       ✓ (evidence/pool/c4_dev_rows.csv.gz)",
+  "        L11   Bélády (offline optimum)          7097    6381              +36.0%  ✓       ✓ (evidence/pool/c4_dev_rows.csv.gz)",
+  "        L23   LRU                               3159    2771                   —  ✓       ✓ (evidence/pool/c4_dev_rows.csv.gz)",
+  "        L23   Selected-only EMA (α 0.7)         5525    5137              -85.4%  ✓       n/a (not in the committed curve grid)",
+  "        L23   STEER score EMA (frozen α 0.5)    2777    2389              +13.8%  ✓       ✓ (evidence/pool/c4_dev_rows.csv.gz)",
+  "        L23   Bélády (offline optimum)          1974    1586              +42.8%  ✓       ✓ (evidence/pool/c4_dev_rows.csv.gz)",
+  "        B=128: same 4 policies × 3 layers replayed and checked",
+  "        → 24/24 replays == golden (and committed curve rows where they exist)",
+  "      Qwen3-0.6B all 28 layers × 128-step window (decode steps 411–539) · equal total slots 28×96 = 2688",
+  "      128-step window, cold cache; single-doc dev slice — headline numbers below",
+  "        config                                                                  misses  repeat  repeat-miss vs uniform LRU  golden",
+  "        Uniform LRU (reference)                                                  19094   12085                           —  ✓",
+  "        Uniform STEER (score EMA, frozen α 0.5)                                  17357   10348                      +14.4%  ✓",
+  "        live pool-z (dev z-signal; frozen preregistered P4 uses allrank), β 0.5   17058   10049                      +16.8%  ✓",
+  "        Global Bélády (pool, offline optimum)                                    10959    3950                      +67.3%  ✓",
+  "        frozen P4 pool_ema:allrank:0.5 (golden only: original trace, not replayed)   16783    9774                      +19.1%  (golden only)",
+  "      Qwen3-8B dev doc d58fb219 · hero layers {0, 27, 33} · full 1023 steps · B=96 (+ B=128 checked)",
+  "        layer policy                          misses  repeat  repeat-miss vs LRU  golden  committed-curve",
+  "        L0    LRU                               1418    1080                   —  ✓       ✓ (evidence/pool/c4_8b_rows.csv.gz)",
+  "        L0    Selected-only EMA (α 0.9)         5405    5067             -369.2%  ✓       n/a (not in the committed curve grid)",
+  "        L0    STEER score EMA (frozen α 0.6)    1276     938              +13.1%  ✓       n/a (not in the committed curve grid)",
+  "        L0    Bélády (offline optimum)           945     607              +43.8%  ✓       ✓ (evidence/pool/c4_8b_rows.csv.gz)",
+  "        L27   LRU                               2169    1809                   —  ✓       ✓ (evidence/pool/c4_8b_rows.csv.gz)",
+  "        L27   Selected-only EMA (α 0.9)         4422    4062             -124.5%  ✓       n/a (not in the committed curve grid)",
+  "        L27   STEER score EMA (frozen α 0.6)    1919    1559              +13.8%  ✓       n/a (not in the committed curve grid)",
+  "        L27   Bélády (offline optimum)          1332     972              +46.3%  ✓       ✓ (evidence/pool/c4_8b_rows.csv.gz)",
+  "        L33   LRU                               7284    6632                   —  ✓       ✓ (evidence/pool/c4_8b_rows.csv.gz)",
+  "        L33   Selected-only EMA (α 0.9)        10624    9972              -50.4%  ✓       n/a (not in the committed curve grid)",
+  "        L33   STEER score EMA (frozen α 0.6)    6611    5959              +10.1%  ✓       n/a (not in the committed curve grid)",
+  "        L33   Bélády (offline optimum)          4850    4198              +36.7%  ✓       ✓ (evidence/pool/c4_8b_rows.csv.gz)",
+  "        B=128: same 4 policies × 3 layers replayed and checked",
+  "        → 24/24 replays == golden (and committed curve rows where they exist)",
+  "      Qwen3-8B all 36 layers × 128-step window (decode steps 447–575) · equal total slots 36×96 = 3456",
+  "      128-step window, cold cache; single-doc dev slice — headline numbers below",
+  "        config                                                                  misses  repeat  repeat-miss vs uniform LRU  golden",
+  "        Uniform LRU (reference)                                                   9134    3832                           —  ✓",
+  "        Uniform STEER (score EMA, frozen α 0.6)                                   8466    3164                      +17.4%  ✓",
+  "        live pool-z (dev z-signal; frozen preregistered P4 uses allrank), β 2.0    8041    2739                      +28.5%  ✓",
+  "        Global Bélády (pool, offline optimum)                                     5975     673                      +82.4%  ✓",
+  "        frozen P4 pool_ema:allrank:2.0 (golden only: original trace, not replayed)    8045    2743                      +28.4%  (golden only)",
+  "      Note: single-document dev slices for a live sanity check; headline numbers below.",
+  "      → 89/89 replay checks pass   PASS  (5.5 s)",
+  "[2/3] Tables recomputed from frozen per-doc × layer miss logs (no replay)",
+  "      Held-out: 3 preregistered tests, 63 unseen documents (B96, 2000-resample document bootstrap 95% CI):",
+  "        STEER score EMA repeat-miss reduction 10.9%–11.6% (every document better than LRU; 21 docs per set) · closes 27.2%–28.1% of the LRU→Bélády gap",
+  "        Alloc+STEER 16.5%–21.4% · STEER-Pool (frozen P4, v3) 16.3% / 20.5% · ΔG vs uniform EMA +0.119 / +0.233 · Bélády 40.1%–41.3%",
+  "      Dev main table / ablation (14/14 docs, tuning stage, B96, Qwen3-0.6B / Qwen3-8B): STEER score EMA +11.6% / +10.9% · selected-only EMA -67.6% / -85.6%",
+  "        ✓ evidence/heldout/final_tests.csv (71 lines)",
+  "        ✓ evidence/dev/main_table_B96.csv (37 lines)",
+  "        ✓ evidence/dev/lodo_choices_B96.csv (141 lines)",
+  "        ✓ evidence/dev/main_table_B128.csv (37 lines)",
+  "        ✓ evidence/dev/lodo_choices_B128.csv (141 lines)",
+  "        ✓ evidence/dev/ablation.csv (33 lines)",
+  "      → 6/6 tables: every value == evidence/*.csv (tolerance 0; recomputed vs committed)   PASS  (3.4 s)",
+  "[3/3] KV-slot bytes (8B, slot-equivalent conversion in replay — not device memory)",
+  "      B96: LRU 3456 slots × 64 KiB = 216 MiB/seq → STEER -9.00 MiB (-4.17%), Alloc+STEER -13.50 MiB (-6.25%)   ✓",
+  "      B128: LRU 4608 slots × 64 KiB = 288 MiB/seq → STEER -15.75 MiB (-5.47%), Alloc+STEER -34.00 MiB (-11.81%)   ✓",
+  "      GPU verification (frozen records): 607/607 token-identical ✓ · 64/64 GPU = simulator ✓",
+  "      → 4/4 checks   PASS  (0.0 s)",
+  "ALL PASS (102/102 checks) in 9.0 s"
+ ]
+}

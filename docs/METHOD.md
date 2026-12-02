@@ -59,6 +59,13 @@ per-layer miss curves and no precomputed budget table. β was chosen on dev docu
 2.0 at B128; 8B: 2.0). The exact semantics are in the appendix of `evidence/prereg/preregistration_v3.md` and are
 tested in `tests/test_pool_spec.py`.
 
+*What `reproduce.py` replays live.* The frozen P4 rule reads the percentile of **every** completed page, so it needs
+dense traces. The example slices in `examples/` are compact (selected pages only), so `reproduce.py` replays the
+pool live with the dev z-signal variant (`pool-z`, `pool_run(kind="ema", signal="z")`) on 128-step all-layer windows,
+and shows the frozen `allrank` P4 value from `examples/golden.json` (computed on the original dense trace) next to it,
+marked golden only. The held-out P4 numbers come from the frozen miss tables in `evidence/heldout/`, not from either
+of these dev-slice replays.
+
 * **Effect (v3 held-out, preregistered H3, B96).** Repeat-miss reduction 16.3 % (0.6B) / 20.5 % (8B), against 11.4 % /
   11.1 % for uniform-budget EMA. ΔG vs uniform EMA +0.119 [0.114, 0.125] / +0.233 [0.217, 0.249], 21/21 documents.
   The pool reaches 96 % / 91 % of the static offline allocation's extra gain at B96 (76 % / 63 % at B128). We do not

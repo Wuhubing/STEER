@@ -11,3 +11,5 @@ release/
 *_full_compact.npz
 # literal values for evidence redaction (local only)
 tools/redactions.local.json
+# local render-check screenshots
+site/build_screenshots/

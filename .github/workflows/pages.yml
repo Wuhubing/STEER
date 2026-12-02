@@ -1,0 +1,54 @@
+name: Deploy site to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", "evidence/**", "examples/**", "docs/poster.pdf", "steer/**", "tools/check_claims.py",
+            ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install "numpy>=2.0,<3"
+          pip install -e .
+      # site/dist/ is gitignored: build it here (standard library + NumPy; reuses the committed
+      # site/src/reproduce_quick.json so the deployed page shows the reviewed reproduction record)
+      - name: Build site/dist
+        run: python site/build.py --skip-reproduce
+      - name: Claims gate on the built page
+        run: python tools/check_claims.py site/dist/index.html
+      - name: Check site/dist exists
+        run: test -f site/dist/index.html || { echo "site/dist/index.html missing"; exit 1; }
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

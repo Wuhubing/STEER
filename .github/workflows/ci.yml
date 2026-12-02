@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    name: Python 3.11 · NumPy ${{ matrix.numpy }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        # ==1.26.4: the oldest NumPy line tested; >=2.0,<3: current NumPy 2.x (committed evidence was produced on 2.x)
+        numpy: ["==1.26.4", ">=2.0,<3"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install "numpy${{ matrix.numpy }}"
+          pip install -e ".[test]"
+          python -c "import numpy, sys; print('numpy', numpy.__version__, 'python', sys.version.split()[0])"
+      - name: Tests (CPU; GPU tests deselected)
+        run: pytest -m "not gpu" -q
+      - name: One-command reproduction (--quick)
+        run: python reproduce.py --quick
+      - name: Claims gate (numbers + wording)
+        run: python tools/check_claims.py
+      - name: README / docs/EVIDENCE.md tables up to date
+        run: python docs/build_docs_tables.py --check
+      - name: Site builds offline and passes the claims gate
+        run: python site/build.py --skip-reproduce && python tools/check_claims.py site/dist/index.html
+
+  parity:
+    name: Browser simulator = Python (Node.js)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .
+      - name: Zero-diff parity (golden + fuzz)
+        run: node tools/check_parity.mjs --python python
