@@ -335,7 +335,8 @@ function tvFollowCompute() {
     else tv.follow = { li: tv.li, c: 0 };
   }
   const c = tv.follow.c;
-  tv.tl = pageTimeline(tr, tv.li, c, { lru: tv.runs.lru, st: tv.runs.st, sel: tv.sel ? tv.runs.sel : null });
+  // policy timelines must not use the key "sel": that is the per-step selection mask (picked ticks)
+  tv.tl = pageTimeline(tr, tv.li, c, { lru: tv.runs.lru, st: tv.runs.st, selectedOnly: tv.sel ? tv.runs.sel : null });
   $("#fp-title").textContent = `layer ${tv.orig} · page ${SIM.origId(tr, tv.li, c)}`;
 }
 function tvRightRun() { return tv.sel ? tv.runs.sel : tv.runs.st; }
@@ -468,8 +469,8 @@ function tvDrawFollow() {
   const flush = () => { if (seg[0].length) polyline(svg, seg[0], seg[1], { stroke: css("--gold"), "stroke-width": 2.2 }); seg = [[], []]; };
   for (let i = 0; i < xs.length; i++) { if (isFinite(es[i])) { seg[0].push(xs[i]); seg[1].push(es[i]); } else flush(); }
   flush();
-  if (tv.sel && tl.sel && tl.sel.val) {
-    const ss = []; for (let t = a; t <= b; t++) ss.push(isFinite(tl.sel.val[t]) ? clampY(tl.sel.val[t]) : NaN);
+  if (tv.sel && tl.selectedOnly && tl.selectedOnly.val) {
+    const ss = []; for (let t = a; t <= b; t++) ss.push(isFinite(tl.selectedOnly.val[t]) ? clampY(tl.selectedOnly.val[t]) : NaN);
     polyline(svg, xs, ss, { stroke: css("--sel"), "stroke-width": 1.6, "stroke-dasharray": "2 2" });
   }
   const yb = H - pad.b;

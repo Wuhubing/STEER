@@ -120,7 +120,7 @@ def forest_svg():
     sx = lambda g: left + (g - x0) / (x1 - x0) * (W - left - right)
     out = [f'<svg viewBox="0 0 {W} {H}" class="fig forest" role="img" '
            f'aria-label="Forest plot: share G of the LRU-to-Bélády miss gap closed, 95% intervals, B = 96, '
-           f'four preregistered held-out sets">']
+           f'three preregistered held-out sets, four set-model evaluations">']
     for g in (0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6):
         x = sx(g)
         out.append(f'<line x1="{x:.1f}" y1="24" x2="{x:.1f}" y2="{H - 26}" class="grid{" zero" if g == 0 else ""}"/>')

@@ -176,6 +176,12 @@ def run_viewport(browser, w, h, shots):
     page.wait_for_timeout(700)
     click("#tv-play")
     layout("views selected-only")
+    # Follow-a-page "picked" ticks (8-unit rects) must survive the Selected-only lens (regression: O3, tl.sel overwrite)
+    n_pick = page.evaluate("() => [...document.querySelectorAll('#tv-follow rect')].filter(r => r.getAttribute('height') === '8').length")
+    check(n_pick > 0, "Selected-only lens: Follow-a-page shows 0 picked ticks")
+    has_sel_line = page.evaluate("() => [...document.querySelectorAll('#tv-follow path')].some(p => p.getAttribute('stroke-dasharray') === '2 2')")
+    check(has_sel_line, "Selected-only lens: Follow-a-page lacks the Selected-only EMA line")
+    notes.append(f"Selected-only follow picked ticks: {n_pick}")
     click('#tv-budget button[data-v="72"]')      # largest totals -> longest end labels
     page.wait_for_timeout(250)
     layout("views selected-only B=72")

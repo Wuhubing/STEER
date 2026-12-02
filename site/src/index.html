@@ -171,7 +171,7 @@
   <h2>Method</h2>
   <div class="formula card sub">
     <div><span class="f">z<sub>p</sub>(t) = (s<sub>p</sub>(t) − s<sub>K</sub>(t)) / (s<sub>1</sub>(t) − s<sub>K</sub>(t) + ε)</span><span class="muted small">selector score of resident page p, normalised so the K-th picked page sits at 0 and the top page at 1</span></div>
-    <div><span class="f">v<sub>p</sub> ← α·v<sub>p</sub> + (1 − α)·z<sub>p</sub>(t) &nbsp; for <b>every</b> resident page, every step</span><span class="muted small">evict the smallest v; the pool variant ranks pages of all layers by v + β·m<sub>layer</sub></span></div>
+    <div><span class="f">v<sub>p</sub> ← α·v<sub>p</sub> + (1 − α)·z<sub>p</sub>(t) &nbsp; for <b>every</b> resident page, every step</span><span class="muted small">evict the smallest v; the pool variant ranks pages of all layers by a per-page EMA + β·m<sub>layer</sub>. The live pool-z demo uses this z-EMA; the frozen preregistered P4 instead uses the EMA of the within-layer all-page score percentile (allrank), plus β·m<sub>layer</sub>.</span></div>
   </div>
   <div class="cards3">
     <article class="card mcard">
@@ -235,7 +235,7 @@
       <div class="legend small"><span><i class="lg dot steer"></i> STEER</span><span><i class="lg dot alloc"></i> Static alloc + STEER</span><span><i class="lg dot bel"></i> Bélády</span><span><i class="lg line dash"></i> idealized reference 1/(1 − s·r): linear cost model, no policy overhead — not a prediction</span></div>
       <div id="pay-read" class="readout" aria-live="polite"></div>
       <p class="small">PCIe 4.0 ×16 (measured {{c:systems.pcie.peak_GBps}} GB/s copy peak), Qwen3-0.6B batch 32, s = {{c:systems.d4.control.transfer_share}}: STEER {{c:systems.pcie.batch_06b.R32.ema.ratio}}, Static alloc + STEER {{c:systems.pcie.batch_06b.R32.alloc_ema.ratio}}, Bélády {{c:systems.pcie.batch_06b.R32.belady.ratio}}. Simulated slow link (real-hardware timing, delay injected per missed byte), s = {{c:systems.slow_link.transfer_share_min}}–{{c:systems.slow_link.transfer_share_max}}: STEER {{c:systems.slow_link.ema.ratio_at_min_share}} → {{c:systems.slow_link.ema.ratio_at_max_share}}, Static alloc + STEER {{c:systems.slow_link.alloc_ema.ratio_at_min_share}} → {{c:systems.slow_link.alloc_ema.ratio_at_max_share}}, Bélády {{c:systems.slow_link.belady.ratio_at_min_share}} → {{c:systems.slow_link.belady.ratio_at_max_share}}.</p>
-      <p class="small muted">D4, real bandwidth contention: an interfering copy stream at up to {{c:systems.d4.75.interferer_GBps}} GB/s (75% of peak) kept the LRU transfer share at or below {{c:systems.d4.max_transfer_share}}; measured minus predicted {{c:systems.d4.mmp_min}} to {{c:systems.d4.mmp_max}} percentage points. The high-s points come from the simulated slow link only.</p>
+      <p class="small muted">D4, real bandwidth contention: an interfering copy stream at up to {{c:systems.d4.75.interferer_GBps}} GB/s (75% of peak) kept the LRU transfer share at or below {{c:systems.d4.max_transfer_share}}; measured minus predicted {{c:systems.d4.mmp_min}} to {{c:systems.d4.mmp_max}} percentage points, where "predicted" is the linear-fit (a + b·m<sub>LRU</sub>) / (a + b·m<sub>policy</sub>) column of the D4 CSV, not the idealized 1/(1 − s·r) curve drawn above. The high-s points come from the simulated slow link only.</p>
     </div>
     <div class="card sub">
       <h3>(b) KV-slot bytes at equal misses</h3>
@@ -267,7 +267,7 @@
 <section id="repro" class="section">
   <h2>Reproducibility</h2>
   <div class="badges">
-    <span class="badge">888 tests passing</span>
+    <span class="badge">893 tests passing</span>
     <span class="badge">JS = Python · 0 diff</span>
     <span class="badge">{{of:systems.checks.token_identical}} token-identical</span>
     <span class="badge">{{of:systems.checks.gpu_equals_simulator}} GPU = simulator</span>
@@ -275,12 +275,12 @@
   <div class="grid2">
     <div class="card sub">
       <h3>Four commands, CPU only</h3>
-<pre class="cli"><span class="c"># clone and install (NumPy is the only dependency)</span>
+<pre class="cli"><span class="c"># clone and install (NumPy is the only runtime dependency)</span>
 git clone https://github.com/Wuhubing/STEER.git &amp;&amp; cd STEER
 pip install -e .
 python reproduce.py           <span class="c"># about 10 s: evidence hashes, live replays vs golden, tables</span>
 node tools/check_parity.mjs   <span class="c"># browser simulator = Python, 0 diff</span></pre>
-      <p class="small muted">Deeper tiers: <code>python reproduce.py --tables</code>, <code>python tools/check_claims.py</code>, <code>pytest</code>, and whole-document replays with <code>--full</code>.</p>
+      <p class="small muted">Deeper tiers: <code>python reproduce.py --tables</code>, <code>python tools/check_claims.py</code>, <code>pip install -e ".[test]"</code> (adds pytest) then <code>pytest -m "not gpu"</code>, and whole-document replays with <code>--full</code>.</p>
     </div>
     <div class="card sub">
       <h3>Recorded run embedded at build time</h3>

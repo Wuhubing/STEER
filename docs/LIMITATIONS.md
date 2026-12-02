@@ -101,5 +101,6 @@ It follows the project's claims audit (version 5, final review round passed on 2
   Later read-only analyses and a cross-hardware re-collection used held-out sets that had already been evaluated.
 * No numbers from the online per-layer reallocation experiment (which had a known bug), from unmerged teammate
   hardware runs or from uncommitted results are used anywhere in this repository.
-* All results come from one selector (Quest-style), two models from one family (Qwen3-0.6B, Qwen3-8B) and one GPU type
-  (RTX 6000 Ada, PCIe 4.0).
+* All results come from one selector (Quest-style) and two models from one family (Qwen3-0.6B, Qwen3-8B). The systems
+  throughput measurements cover one GPU type (RTX 6000 Ada, PCIe 4.0); the selector traces of v1 were collected on an NVIDIA L4 and
+  re-collected on an RTX 6000 Ada (cross-hardware re-collection, see above).

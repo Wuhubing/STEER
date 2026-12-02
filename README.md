@@ -5,7 +5,7 @@
 [![Live Interactive Demo](https://img.shields.io/badge/Live_Interactive_Demo-wuhubing.github.io%2FSTEER-2b6cb0)](https://wuhubing.github.io/STEER/)
 [![Poster PDF](https://img.shields.io/badge/Poster-PDF-6b46c1)](docs/poster.pdf)
 [![License: MIT + CC-BY-4.0](https://img.shields.io/badge/License-MIT_%2B_CC--BY--4.0-green)](#dual-license-and-citation)
-[![Tests: 888 passing](https://img.shields.io/badge/tests-888_passing-brightgreen)](tests/)
+[![Tests: 893 passing](https://img.shields.io/badge/tests-893_passing-brightgreen)](tests/)
 [![JS = Python (0 diff)](https://img.shields.io/badge/JS_%3D_Python-0_diff-success)](tools/check_parity.mjs)
 [![CI](https://github.com/Wuhubing/STEER/actions/workflows/ci.yml/badge.svg)](https://github.com/Wuhubing/STEER/actions/workflows/ci.yml)
 
@@ -35,7 +35,7 @@ pip install -e .
 python reproduce.py
 ```
 
-NumPy is the only dependency; no GPU, no network, nothing is downloaded. `python reproduce.py` (= `--quick`) checks
+NumPy is the only runtime dependency (the T2 test suite also needs pytest: `pip install -e ".[test]"`); no GPU, no network, nothing is downloaded. `python reproduce.py` (= `--quick`) checks
 the evidence hashes, replays real dev-trace slices live against golden results, recomputes the held-out and dev tables
 from the frozen miss logs and checks the KV-slot bytes. Abridged output of a real run on a laptop CPU:
 
@@ -111,7 +111,8 @@ Paired differences (B = 96, same documents):
 ### 2. Information ablation: what the policy needs to observe (dev set)
 
 The *selected-only* rung updates a page's EMA only when it is selected; STEER also refreshes unselected resident pages.
-That one change moves the rule from below random eviction to above every other online rung.
+Refreshing unselected residents moves the tested EMA rule from below random eviction to above the current-score and
+ported baselines; P2 improves further.
 
 <!-- BEGIN generated:dev_ladder -->
 | Rung (dev, B = 96) | 0.6B repeat-miss reduction | 0.6B G | 8B repeat-miss reduction | 8B G |
@@ -222,7 +223,7 @@ opt  = simulate(R[:, 0], None,    96, "belady")
 | Tier | What it reproduces | Command | Needs | Time |
 |---|---|---|---|---|
 | **T1** quick | evidence hashes, live replays of the dev slices vs golden, held-out / dev tables from the frozen miss logs, KV-slot bytes | `python reproduce.py` | CPU, NumPy | about 10 s |
-| **T2** tables + claims | T1 tables only (`--tables`); every README / docs / website number rebuilt from `evidence/` and cross-checked; full test suite; browser simulator vs Python | `python reproduce.py --tables` · `python tools/check_claims.py` · `pytest` · `node tools/check_parity.mjs` | CPU, NumPy, Node.js ≥ 18 | about 1–2 min |
+| **T2** tables + claims | T1 tables only (`--tables`); every README / docs / website number rebuilt from `evidence/` and cross-checked; full test suite; browser simulator vs Python | `python reproduce.py --tables` · `python tools/check_claims.py` · `pip install -e ".[test]"` then `pytest -m "not gpu"` · `node tools/check_parity.mjs` | CPU, NumPy, pytest (test extra), Node.js ≥ 18 | about 1–2 min |
 | **T3** full dev traces | whole-document replays of the two released compact dev traces | `python reproduce.py --full --release-dir release/` | the `*_full_compact.npz` GitHub Release assets in `release/` | minutes |
 | **T4** GPU | GPU tests (batched path = simulator, v2 kernel = v1 decisions, pool on GPU = replay); the frozen systems records come from this code | `CUDA_VISIBLE_DEVICES=0 pytest -m gpu` | `pip install -e ".[gpu,test]"`, CUDA GPU | see [`docs/REPRODUCE_GPU.md`](docs/REPRODUCE_GPU.md) |
 
